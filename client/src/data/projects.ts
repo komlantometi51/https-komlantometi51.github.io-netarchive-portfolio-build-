@@ -340,6 +340,12 @@ const FICHES: Projet[] = [
         { from: "sw3", to: "meta", label: "10.0.254.4" },
       ],
     },
+    schema: {
+      src: "/jpo-architecture.webp",
+      alt: "Architecture d'origine du mini-projet : Internet relié à un modem, puis au pare-feu sur le réseau 10.0.254.0, avec un portable sous Kali Linux en position d'attaquant. En dessous, un routeur Cisco en 10.0.254.1 desservant le commutateur 1, lui-même relié à une sonde IDS/IPS, au commutateur 0 — trois postes Windows et un point d'accès Cisco servant un téléphone, une tablette et un portable — et au commutateur 3, qui porte un serveur Active Directory et une machine Metasploitable en 10.0.254.4.",
+      caption:
+        "Schéma d'architecture d'origine du mini-projet, tel qu'il a été présenté.",
+    },
     steps: [
       "Montage de la bordure du réseau : un modem pour la sortie vers Internet, et un pare-feu derrière lui sur le réseau 10.0.254.0.",
       "Montage du réseau interne : un routeur, puis trois commutateurs en cascade — le commutateur 1 au centre, qui dessert le commutateur 0 côté postes et le commutateur 3 côté serveurs.",
