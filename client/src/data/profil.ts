@@ -12,10 +12,12 @@ export const PROFIL = {
   pseudo: "komlantometi51",
   titre: "Réseaux · Systèmes · Sécurité · Développement",
   portrait: "/portrait.jpg",
+  ecole: "IPNet Institute of Technology",
+  niveau: "2ᵉ année d'informatique",
   accroche:
-    "Étudiant en informatique, orienté réseaux, administration système et sécurité.",
+    "Étudiant en deuxième année d'informatique à IPNet Institute of Technology, orienté réseaux, administration système et sécurité.",
   bio: [
-    "Je travaille sur deux terrains à la fois : la maquette et le code. D'un côté des topologies montées sous GNS3 et Packet Tracer, des protocoles de routage à faire converger, des serveurs Windows et Linux, une console de supervision qui doit voir passer l'attaque. De l'autre des applications web livrées en TypeScript, React et Node, avec une base de données derrière.",
+    "Je travaille sur deux terrains à la fois : la maquette et le code. D'un côté des topologies montées sous GNS3 et Packet Tracer, des protocoles de routage à faire converger, un hyperviseur qui porte les machines, des pare-feu qui filtrent, une console de supervision qui doit voir passer l'attaque. De l'autre des applications web livrées en TypeScript, React et Node, avec une base de données derrière.",
     "Ce qui relie les deux, c'est la même habitude : écrire ce qui a été fait, garder la commande jouée, nommer la panne rencontrée. Les pages qui suivent exposent le parcours, les travaux pratiques menés en cours et les dépôts publics qui en portent la trace.",
   ],
 } as const;
@@ -50,6 +52,7 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Interconnexion de réseaux",
       "Principes de transmission des données",
       "Voix sur IP",
+      "FreePBX",
       "Cisco IOS",
       "GNS3",
       "Packet Tracer",
@@ -64,7 +67,10 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Windows 10",
       "Ubuntu Server",
       "Ubuntu Desktop",
+      "Debian",
+      "Proxmox VE",
       "Virtualisation",
+      "Accès SSH par clés",
     ],
   },
   {
@@ -74,6 +80,9 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Fondamentaux de la cybersécurité",
       "Cryptographie",
       "Sécurité physique",
+      "pfSense",
+      "FortiGate",
+      "Durcissement de l'accès SSH",
       "Wazuh (SIEM / IDS)",
       "Collecte et corrélation de journaux",
       "Simulation de cyberattaque",
@@ -176,6 +185,7 @@ export const CURSUS: EtapeCursus[] = [
       "Routage EIGRP",
       "Routage BGP",
       "Technologie voix sur IP",
+      "Téléphonie FreePBX",
     ],
   },
   {
@@ -188,7 +198,22 @@ export const CURSUS: EtapeCursus[] = [
       "Introduction à la cybersécurité (Computer Security)",
       "Cryptographie",
       "Sécurité physique des systèmes d'information",
+      "Pare-feu pfSense et FortiGate",
+      "Authentification SSH par clés",
       "Supervision et détection avec Wazuh",
+    ],
+  },
+  {
+    id: "a2-infra",
+    periode: "Année 2",
+    titre: "Socle d'infrastructure",
+    texte:
+      "Tout le reste a besoin d'un endroit où tourner. Un hyperviseur porte les machines, des serveurs Debian portent les services, et l'administration de l'ensemble se fait à distance.",
+    modules: [
+      "Virtualisation sous Proxmox VE",
+      "Serveurs Debian",
+      "Administration à distance par SSH",
+      "Téléphonie sur IP avec FreePBX",
     ],
   },
 ];
@@ -250,8 +275,84 @@ export const TRAVAUX: Travail[] = [
     ],
   },
   {
-    id: "windows-server",
+    id: "pare-feu-entreprise",
     index: "03",
+    titre: "Pare-feu d'entreprise : pfSense et FortiGate",
+    cadre: "Travaux pratiques — sécurité des réseaux",
+    domaine: "Sécurité · Filtrage",
+    resume:
+      "Placer un pare-feu en coupure entre le réseau interne et l'extérieur, puis écrire la politique qui décide de ce qui passe — sur une solution libre et sur un boîtier constructeur, pour voir les deux façons de poser le même raisonnement.",
+    pile: [
+      "pfSense",
+      "FortiGate",
+      "NAT",
+      "Règles de filtrage",
+      "Virtualisation",
+    ],
+    points: [
+      "Mise en coupure du pare-feu entre le réseau interne, la zone exposée et la sortie vers l'extérieur.",
+      "Politique de filtrage écrite interface par interface, en partant d'un refus par défaut.",
+      "Traduction d'adresses pour la sortie du réseau interne et publication maîtrisée des seuls services voulus.",
+      "Lecture des journaux du pare-feu pour vérifier qu'un flux refusé l'est bien, et pour quelle règle.",
+    ],
+  },
+  {
+    id: "proxmox-debian",
+    index: "04",
+    titre: "Socle virtualisé : Proxmox et serveurs Debian",
+    cadre: "Travaux pratiques — infrastructure",
+    domaine: "Systèmes · Virtualisation",
+    resume:
+      "Monter l'hyperviseur qui porte toutes les autres maquettes : machines virtuelles, réseaux internes, instantanés avant manipulation risquée, et des serveurs Debian par-dessus pour héberger les services.",
+    pile: ["Proxmox VE", "Debian", "Machines virtuelles", "Ponts réseau"],
+    points: [
+      "Installation de l'hyperviseur Proxmox et création des machines virtuelles du laboratoire.",
+      "Mise en place des ponts réseau qui relient les machines entre elles et vers l'extérieur.",
+      "Instantanés pris avant chaque manipulation risquée, pour pouvoir revenir en arrière sans tout remonter.",
+      "Installation et préparation des serveurs Debian qui portent les services déployés ensuite.",
+    ],
+  },
+  {
+    id: "freepbx",
+    index: "05",
+    titre: "Téléphonie d'entreprise sur IP avec FreePBX",
+    cadre: "Travaux pratiques — technologie voix sur IP",
+    domaine: "Réseaux · Voix",
+    resume:
+      "Donner corps au cours sur la voix sur IP : un standard téléphonique installé sur le réseau, des postes déclarés, et des appels qui aboutissent réellement d'un poste à l'autre.",
+    pile: ["FreePBX", "Asterisk", "SIP", "Voix sur IP", "Debian"],
+    points: [
+      "Installation du standard FreePBX sur le réseau de la maquette.",
+      "Déclaration des postes internes et attribution du plan de numérotation.",
+      "Enregistrement des terminaux SIP auprès du standard et contrôle de leur état.",
+      "Appels d'essai entre postes, puis lecture des journaux d'appel pour comprendre un échec d'enregistrement.",
+    ],
+  },
+  {
+    id: "ssh-par-cles",
+    index: "06",
+    titre: "Accès SSH par clés, sans mot de passe",
+    cadre: "Travaux pratiques — administration à distance",
+    domaine: "Sécurité · Accès",
+    resume:
+      "Se connecter à un serveur distant depuis un poste sans jamais taper de mot de passe : la preuve d'identité est apportée par une clé privée qui ne quitte pas le poste, et le serveur ne connaît que la clé publique correspondante.",
+    pile: [
+      "OpenSSH",
+      "Paire de clés",
+      "authorized_keys",
+      "sshd_config",
+      "Linux",
+    ],
+    points: [
+      "Génération de la paire de clés sur le poste client, la clé privée protégée et jamais transmise.",
+      "Dépôt de la seule clé publique sur le serveur, dans le fichier des clés autorisées du compte.",
+      "Connexion à distance validée sans saisie de mot de passe : le serveur vérifie la signature, pas un secret partagé.",
+      "Durcissement du service : l'authentification par mot de passe est refusée une fois l'accès par clé confirmé — l'ordre compte, sous peine de se verrouiller dehors.",
+    ],
+  },
+  {
+    id: "windows-server",
+    index: "07",
     titre: "Déploiement de Windows Server en entreprise",
     cadre: "Travaux pratiques — administration système",
     domaine: "Systèmes Windows",
@@ -266,7 +367,7 @@ export const TRAVAUX: Travail[] = [
   },
   {
     id: "bases-de-donnees",
-    index: "04",
+    index: "08",
     titre: "Conception et réalisation de bases de données",
     cadre: "Travaux pratiques — module bases de données",
     domaine: "Données",
@@ -281,7 +382,7 @@ export const TRAVAUX: Travail[] = [
   },
   {
     id: "architecture-marche",
-    index: "05",
+    index: "09",
     titre: "Étude de marché matériel",
     cadre: "Mini-projet — première année, architecture des ordinateurs",
     domaine: "Matériel",
@@ -296,7 +397,7 @@ export const TRAVAUX: Travail[] = [
   },
   {
     id: "bases-dev",
-    index: "06",
+    index: "10",
     titre: "Bases du développement web et mobile",
     cadre: "Travaux pratiques — première année",
     domaine: "Développement",

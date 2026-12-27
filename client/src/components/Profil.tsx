@@ -1,4 +1,4 @@
-import { Github, Mail, Phone } from "lucide-react";
+import { GraduationCap, Github, Mail, Phone } from "lucide-react";
 import type { CSSProperties } from "react";
 import { COMPETENCES, CONTACT, PROFIL } from "@/data/profil";
 import { TexteDecode } from "./TexteDecode";
@@ -48,6 +48,16 @@ export function Profil() {
                 </p>
                 <p className="mt-1.5 font-mono text-[0.72rem] tracking-[0.1em] text-signal uppercase">
                   {PROFIL.titre}
+                </p>
+                <p className="mt-3 flex items-start gap-2 border-t border-ink-700 pt-3 text-[0.8rem] leading-snug text-muted">
+                  <GraduationCap
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {PROFIL.niveau}
+                    <span className="block text-chalk-dim">{PROFIL.ecole}</span>
+                  </span>
                 </p>
               </div>
             </div>
