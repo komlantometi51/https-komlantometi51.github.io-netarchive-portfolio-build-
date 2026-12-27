@@ -21,11 +21,12 @@ export const PROFIL = {
   ],
 } as const;
 
+/* Aucune adresse GitHub ici : le portfolio ne doit ouvrir aucun chemin vers
+   les depots, ni par un lien, ni par un pseudo qu'il suffirait de recopier. */
 export const CONTACT = {
   email: "komlantometi51@gmail.com",
   telephone: "+228 93 23 19 04",
   telephoneLien: "tel:+22893231904",
-  github: "https://github.com/komlantometi51",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -637,8 +638,8 @@ export const DEPOTS: Depot[] = [
     nom: "maurice-picasso-2026",
     famille: "Applications web",
     resume:
-      "Compte à rebours du Nouvel An 2026, écrit en HTML, CSS et JavaScript et publié sur GitHub Pages.",
-    pile: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      "Compte à rebours du Nouvel An 2026, écrit en HTML, CSS et JavaScript, publié comme site statique.",
+    pile: ["HTML", "CSS", "JavaScript", "Site statique"],
     periode: "2025 — 2026",
     restreint: true,
   },

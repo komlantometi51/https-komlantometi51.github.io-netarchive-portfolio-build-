@@ -21,7 +21,7 @@ export function Depots() {
             </p>
             <TexteDecode
               as="h2"
-              texte="Dépôts GitHub"
+              texte="Dépôts de code"
               className="block text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]"
             />
           </div>

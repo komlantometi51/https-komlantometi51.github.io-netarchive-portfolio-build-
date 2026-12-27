@@ -1,4 +1,4 @@
-import { Github, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 /* Les liens sortants portent rel="noreferrer" : aucune fuite de referent,
    aucun accès a window.opener depuis l'onglet ouvert. */
@@ -7,12 +7,10 @@ export function Contact({
   email,
   telephone,
   telephoneLien,
-  github,
 }: {
   email: string;
   telephone: string;
   telephoneLien: string;
-  github: string;
 }) {
   return (
     <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
@@ -76,26 +74,6 @@ export function Contact({
                   </span>
                 </a>
               )}
-
-              <a
-                href={github}
-                target="_blank"
-                rel="noreferrer"
-                className="bord-anime group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-link/45 hover:bg-link/8"
-              >
-                <span className="flex items-center gap-3">
-                  <Github
-                    className="h-4 w-4 text-faint transition-colors duration-180 group-hover:text-link"
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-[0.78rem] text-chalk-dim">
-                    @komlantometi51
-                  </span>
-                </span>
-                <span className="font-mono text-[0.66rem] tracking-[0.1em] text-faint uppercase transition-colors duration-180 group-hover:text-link">
-                  Ouvrir
-                </span>
-              </a>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { GraduationCap, Github, Mail, Phone } from "lucide-react";
+import { GraduationCap, Mail, Phone } from "lucide-react";
 import type { CSSProperties } from "react";
 import { COMPETENCES, CONTACT, PROFIL } from "@/data/profil";
 import { TexteDecode } from "./TexteDecode";
@@ -71,13 +71,6 @@ export function Profil() {
                 href={CONTACT.telephoneLien}
                 valeur={CONTACT.telephone}
                 libelle="Téléphone"
-              />
-              <LigneContact
-                icone={<Github className="h-4 w-4" aria-hidden="true" />}
-                href={CONTACT.github}
-                valeur={`@${PROFIL.pseudo}`}
-                libelle="GitHub"
-                externe
               />
             </ul>
           </div>

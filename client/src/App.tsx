@@ -176,7 +176,6 @@ export default function App() {
             email={CONTACT.email}
             telephone={CONTACT.telephone}
             telephoneLien={CONTACT.telephoneLien}
-            github={CONTACT.github}
           />
         </main>
 
