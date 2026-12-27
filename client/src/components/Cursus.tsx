@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { CURSUS, TRAVAUX } from "@/data/profil";
+import { TexteDecode } from "./TexteDecode";
 import { useReveal } from "@/hooks/useReveal";
 
 /* Parcours academique en deux temps :
@@ -13,12 +14,14 @@ export function Cursus() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="label mb-4 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-signal" />
+              <span className="filet-anime h-px w-7 bg-signal/40" />
               Index / 02
             </p>
-            <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
-              Parcours et travaux d'école
-            </h2>
+            <TexteDecode
+              as="h2"
+              texte="Parcours et travaux d'école"
+              className="block text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]"
+            />
           </div>
           <p className="max-w-[40ch] text-[0.88rem] leading-relaxed text-muted">
             Les modules suivis, puis les mini-projets et travaux pratiques qui
@@ -31,7 +34,7 @@ export function Cursus() {
           {CURSUS.map((etape, i) => (
             <EtapeItem key={etape.id} rang={i}>
               <span
-                className="absolute top-[0.3rem] -left-[1.8125rem] h-2.5 w-2.5 rounded-full bg-signal ring-4 ring-ink-850 sm:-left-[2.3125rem]"
+                className="pastille-vivante absolute top-[0.3rem] -left-[1.8125rem] h-2.5 w-2.5 rounded-full bg-signal sm:-left-[2.3125rem]"
                 aria-hidden="true"
               />
               <p className="font-mono text-[0.68rem] tracking-[0.14em] text-signal uppercase">
@@ -60,7 +63,7 @@ export function Cursus() {
         {/* Mini-projets et travaux pratiques */}
         <div className="mt-16">
           <p className="label mb-5 flex items-center gap-2.5">
-            <span className="h-px w-7 bg-link/50" />
+            <span className="filet-anime h-px w-7 bg-link/40" />
             Mini-projets et travaux pratiques
           </p>
 
@@ -151,7 +154,7 @@ function TravailCarte({
   return (
     <article
       ref={ref}
-      className="reveal bg-ink-850 px-5 py-6 sm:px-6"
+      className="bord-anime fiche-vivante reveal bg-ink-850 px-5 py-6 hover:bg-ink-800 sm:px-6"
       style={{ "--delai": `${Math.min(rang * 40, 200)}ms` } as CSSProperties}
     >
       {children}

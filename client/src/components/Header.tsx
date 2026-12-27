@@ -43,7 +43,7 @@ export function Header({ demo }: { demo: boolean }) {
         <div className="flex items-center gap-5">
           {demo && (
             <span className="hidden items-center gap-1.5 border border-warn/35 px-2 py-0.5 font-mono text-[0.6rem] tracking-[0.14em] text-warn uppercase sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-warn" />
+              <span className="pastille-vivante h-1.5 w-1.5 rounded-full bg-warn" />
               Contenu de démonstration
             </span>
           )}

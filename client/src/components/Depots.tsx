@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github, Lock } from "lucide-react";
 import type { CSSProperties } from "react";
 import { CONTACT, DEPOTS, FAMILLES_DEPOT, type Depot } from "@/data/profil";
+import { TexteDecode } from "./TexteDecode";
 import { useReveal } from "@/hooks/useReveal";
 
 /* Releve des depots GitHub, groupes par famille. Un depot prive est affiche
@@ -14,12 +15,14 @@ export function Depots() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="label mb-4 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-signal" />
+              <span className="filet-anime h-px w-7 bg-signal/40" />
               Index / 04
             </p>
-            <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
-              Dépôts GitHub
-            </h2>
+            <TexteDecode
+              as="h2"
+              texte="Dépôts GitHub"
+              className="block text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]"
+            />
           </div>
           <a
             href={CONTACT.github}
@@ -44,7 +47,7 @@ export function Depots() {
             return (
               <div key={famille}>
                 <p className="label mb-4 flex items-center gap-2.5">
-                  <span className="h-px w-7 bg-link/50" />
+                  <span className="filet-anime h-px w-7 bg-link/40" />
                   {famille}
                   <span className="text-faint">
                     / {String(lot.length).padStart(2, "0")}
@@ -71,7 +74,7 @@ function DepotCarte({ depot, rang }: { depot: Depot; rang: number }) {
   return (
     <article
       ref={ref}
-      className="reveal flex flex-col bg-ink-850 px-5 py-5"
+      className="bord-anime fiche-vivante reveal flex flex-col bg-ink-850 px-5 py-5 hover:bg-ink-800"
       style={{ "--delai": `${Math.min(rang * 40, 200)}ms` } as CSSProperties}
     >
       <div className="flex items-start justify-between gap-3">

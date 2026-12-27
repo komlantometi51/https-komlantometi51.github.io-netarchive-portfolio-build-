@@ -4,6 +4,8 @@ import { Contact } from "@/components/Contact";
 import { Cursus } from "@/components/Cursus";
 import { Depots } from "@/components/Depots";
 import { FilterBar } from "@/components/FilterBar";
+import { FluxCode } from "@/components/FluxCode";
+import { FondReseau } from "@/components/FondReseau";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero, type Chiffre } from "@/components/Hero";
@@ -11,6 +13,7 @@ import { Methode } from "@/components/Methode";
 import { Profil } from "@/components/Profil";
 import { ProjectDrawer } from "@/components/ProjectDrawer";
 import { ProjectGrid } from "@/components/ProjectGrid";
+import { TexteDecode } from "@/components/TexteDecode";
 import {
   CATALOGUE_EST_DEMO,
   PROJETS,
@@ -111,9 +114,12 @@ export default function App() {
         Aller au catalogue
       </a>
 
+      <FondReseau />
+      <FluxCode />
+
       <ArchiveRail reperes={REPERES} actif={sectionActive} />
 
-      <div className="lg:pl-14">
+      <div className="relative z-10 lg:pl-14">
         <Header demo={CATALOGUE_EST_DEMO} />
 
         <main>
@@ -128,12 +134,14 @@ export default function App() {
               <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="label mb-4 flex items-center gap-2.5">
-                    <span className="h-px w-7 bg-signal" />
+                    <span className="filet-anime h-px w-7 bg-signal/40" />
                     Index / 03
                   </p>
-                  <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
-                    Catalogue des travaux
-                  </h2>
+                  <TexteDecode
+                    as="h2"
+                    texte="Catalogue des travaux"
+                    className="block text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]"
+                  />
                 </div>
                 <p className="max-w-[40ch] text-[0.88rem] leading-relaxed text-muted">
                   Chaque fiche s'ouvre en dossier technique : topologie,

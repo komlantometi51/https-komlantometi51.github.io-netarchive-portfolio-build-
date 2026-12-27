@@ -37,7 +37,7 @@ export function Methode() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="label mb-5 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-signal" />
+              <span className="filet-anime h-px w-7 bg-signal/40" />
               Index / 05
             </p>
             <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
@@ -82,7 +82,7 @@ function PrincipeItem({
   return (
     <li
       ref={ref}
-      className="reveal bg-ink-850 px-5 py-6"
+      className="bord-anime fiche-vivante reveal bg-ink-850 px-5 py-6 hover:bg-ink-800"
       style={{ "--delai": `${Math.min(rang * 40, 160)}ms` } as CSSProperties}
     >
       {children}

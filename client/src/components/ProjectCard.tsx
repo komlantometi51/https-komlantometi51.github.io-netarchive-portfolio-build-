@@ -28,7 +28,7 @@ export function ProjectCard({
       <button
         type="button"
         onClick={() => onOuvrir(projet)}
-        className="group flex h-full w-full flex-col border border-ink-600 bg-ink-800/55 text-left transition-[transform,border-color,background-color] duration-180 hover:-translate-y-0.5 hover:border-ink-400 hover:bg-ink-800 focus-visible:-translate-y-0.5"
+        className="bord-anime group flex h-full w-full flex-col border border-ink-600 bg-ink-800/55 text-left transition-[transform,border-color,background-color] duration-180 hover:-translate-y-0.5 hover:border-ink-400 hover:bg-ink-800 focus-visible:-translate-y-0.5"
         aria-label={`Ouvrir le dossier technique : ${projet.title}`}
       >
         {/* En-tete d'index */}
@@ -37,7 +37,7 @@ export function ProjectCard({
             Index / {projet.index}
           </span>
           <span className="flex items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.14em] text-link uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+            <span className="pastille-vivante h-1.5 w-1.5 rounded-full bg-signal" />
             {projet.category}
           </span>
         </div>

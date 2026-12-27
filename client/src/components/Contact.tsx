@@ -17,7 +17,7 @@ export function Contact({
   return (
     <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="border border-ink-600 bg-ink-800/45">
+        <div className="bord-anime bord-anime-continu border border-ink-600 bg-ink-800/45">
           <div className="border-b border-ink-600 px-5 py-2.5 sm:px-8">
             <span className="label">Index / 06 — Contact</span>
           </div>
@@ -40,7 +40,7 @@ export function Contact({
               {email !== "" && (
                 <a
                   href={`mailto:${email}`}
-                  className="group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-signal/45 hover:bg-signal/8"
+                  className="bord-anime group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-signal/45 hover:bg-signal/8"
                 >
                   <span className="flex items-center gap-3">
                     <Mail
@@ -60,7 +60,7 @@ export function Contact({
               {telephone !== "" && (
                 <a
                   href={telephoneLien}
-                  className="group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-signal/45 hover:bg-signal/8"
+                  className="bord-anime group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-signal/45 hover:bg-signal/8"
                 >
                   <span className="flex items-center gap-3">
                     <Phone
@@ -81,7 +81,7 @@ export function Contact({
                 href={github}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-link/45 hover:bg-link/8"
+                className="bord-anime group flex items-center justify-between border border-ink-500 px-4 py-3.5 transition-colors duration-180 hover:border-link/45 hover:bg-link/8"
               >
                 <span className="flex items-center gap-3">
                   <Github

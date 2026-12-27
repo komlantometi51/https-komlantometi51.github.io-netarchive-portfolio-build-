@@ -1,8 +1,11 @@
-import { ArrowDown } from "lucide-react";
-import type { CSSProperties } from "react";
+import { ArrowDown, Hand } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Globe } from "./Globe";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/* Hero en deux temps : enonce a gauche, chiffres de repérage a droite.
-   Composition volontairement asymétrique, reliee par des filets. */
+/* Ouverture en deux temps : enonce a gauche, globe interactif a droite, et
+   les chiffres de reperage en pied de colonne. Le globe est l'objet qui dit
+   le mieux de quoi parle ce site — un reseau qui relie des points reels. */
 
 export interface Chiffre {
   valeur: string;
@@ -17,20 +20,20 @@ export function Hero({
   chiffres: Chiffre[];
 }) {
   return (
-    <section id="haut" className="relative pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section id="haut" className="relative pt-12 pb-20 sm:pt-16 sm:pb-28">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
             <p
               className="entree label mb-6 flex items-center gap-2.5"
               style={{ "--delai": "0ms" } as CSSProperties}
             >
-              <span className="h-px w-7 bg-signal" />
+              <span className="filet-anime h-px w-7 bg-signal/40" />
               Index / 00 — Komlan Tometi · Archive ouverte
             </p>
 
             <h1
-              className="entree text-[2.45rem] leading-[1.04] font-600 text-chalk sm:text-[3.4rem] lg:text-[3.9rem]"
+              className="entree text-[2.45rem] leading-[1.04] font-600 text-chalk sm:text-[3.4rem] lg:text-[3.7rem]"
               style={{ "--delai": "40ms" } as CSSProperties}
             >
               Une bibliothèque de preuves techniques,
@@ -61,7 +64,7 @@ export function Hero({
             >
               <a
                 href="#catalogue"
-                className="group inline-flex items-center gap-2.5 border border-signal/45 bg-signal/10 px-5 py-2.5 font-mono text-[0.76rem] tracking-[0.1em] text-signal uppercase transition-colors duration-180 hover:bg-signal/18"
+                className="bord-anime group inline-flex items-center gap-2.5 border border-signal/45 bg-signal/10 px-5 py-2.5 font-mono text-[0.76rem] tracking-[0.1em] text-signal uppercase transition-colors duration-180 hover:bg-signal/18"
               >
                 Ouvrir le catalogue
                 <ArrowDown
@@ -71,7 +74,7 @@ export function Hero({
               </a>
               <a
                 href="#profil"
-                className="inline-flex items-center border border-ink-500 px-5 py-2.5 font-mono text-[0.76rem] tracking-[0.1em] text-muted uppercase transition-colors duration-180 hover:border-ink-400 hover:text-chalk"
+                className="bord-anime inline-flex items-center border border-ink-500 px-5 py-2.5 font-mono text-[0.76rem] tracking-[0.1em] text-muted uppercase transition-colors duration-180 hover:border-ink-400 hover:text-chalk"
               >
                 Voir le profil
               </a>
@@ -94,24 +97,99 @@ export function Hero({
             )}
           </div>
 
-          {/* Chiffres de repérage */}
-          <dl
-            className="entree grid grid-cols-2 gap-px self-start border border-ink-600 bg-ink-600 lg:mt-3"
-            style={{ "--delai": "100ms" } as CSSProperties}
+          {/* Globe interactif */}
+          <div
+            className="entree relative order-first lg:order-none"
+            style={{ "--delai": "120ms" } as CSSProperties}
           >
-            {chiffres.map(chiffré => (
-              <div key={chiffré.label} className="bg-ink-850 px-4 py-5">
-                <dt className="label mb-2 block leading-snug">
-                  {chiffré.label}
-                </dt>
-                <dd className="font-display text-[2.1rem] leading-none font-600 text-chalk">
-                  {chiffré.valeur}
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <Globe className="mx-auto aspect-square w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[460px]" />
+            <p className="mt-1 flex items-center justify-center gap-2 font-mono text-[0.66rem] tracking-[0.12em] text-faint uppercase">
+              <Hand className="h-3 w-3" aria-hidden="true" />
+              Saisissez le globe pour le faire tourner
+            </p>
+          </div>
         </div>
+
+        {/* Chiffres de reperage */}
+        <dl
+          className="entree mt-12 grid grid-cols-2 gap-px border border-ink-600 bg-ink-600 sm:grid-cols-4"
+          style={{ "--delai": "220ms" } as CSSProperties}
+        >
+          {chiffres.map(chiffré => (
+            <div
+              key={chiffré.label}
+              className="fiche-vivante bg-ink-850 px-4 py-5 hover:bg-ink-800"
+            >
+              <dt className="label mb-2 block leading-snug">{chiffré.label}</dt>
+              <dd className="font-display text-[2.1rem] leading-none font-600 text-chalk">
+                <Compteur valeur={chiffré.valeur} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
+  );
+}
+
+/* Compteur qui monte jusqu'a sa valeur a l'entree dans le champ de vision.
+   Le nombre final reste dans le DOM accessible pendant tout le decompte. */
+function Compteur({ valeur }: { valeur: string }) {
+  const reduit = useReducedMotion();
+  const cible = Number.parseInt(valeur, 10);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [courant, setCourant] = useState(() =>
+    reduit || Number.isNaN(cible) ? cible : 0
+  );
+
+  useEffect(() => {
+    if (reduit || Number.isNaN(cible)) {
+      setCourant(cible);
+      return;
+    }
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      setCourant(cible);
+      return;
+    }
+
+    let trame = 0;
+    let depart = 0;
+    const DUREE = 900;
+
+    const animer = (horodatage: number) => {
+      if (depart === 0) depart = horodatage;
+      const t = Math.min(1, (horodatage - depart) / DUREE);
+      // Sortie cubique : le compteur ralentit en approchant de sa valeur.
+      const adouci = 1 - Math.pow(1 - t, 3);
+      setCourant(Math.round(cible * adouci));
+      if (t < 1) trame = requestAnimationFrame(animer);
+    };
+
+    const observateur = new IntersectionObserver(
+      entrees => {
+        if (!entrees.some(e => e.isIntersecting)) return;
+        observateur.disconnect();
+        trame = requestAnimationFrame(animer);
+      },
+      { threshold: 0.5 }
+    );
+    observateur.observe(element);
+
+    return () => {
+      observateur.disconnect();
+      if (trame !== 0) cancelAnimationFrame(trame);
+    };
+  }, [cible, reduit]);
+
+  if (Number.isNaN(cible)) return <span>{valeur}</span>;
+
+  return (
+    <span ref={ref}>
+      <span className="sr-only">{valeur}</span>
+      <span aria-hidden="true">
+        {String(courant).padStart(valeur.length, "0")}
+      </span>
+    </span>
   );
 }

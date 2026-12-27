@@ -278,3 +278,217 @@
 .noscript-marque {
   color: #b8f05a;
 }
+
+/* =============================================================================
+   COUCHES VIVANTES — FLUX DE CODE, BORDS ANIMES, BALAYAGES
+   -----------------------------------------------------------------------------
+   Tout ce qui bouge ici n'anime que transform et opacity : ces deux proprietes
+   se traitent sur le compositeur, sans recalcul de mise en page ni repeinture,
+   donc sans disputer le fil principal au reste de la page. Rien de tout cela
+   ne survit a prefers-reduced-motion, regle plus bas.
+   ========================================================================== */
+
+/* L'angle doit etre declare comme propriete typee, sinon il ne s'interpole
+   pas et le degrade conique reste fixe. */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* --- Fragments de code a la derive ---------------------------------------- */
+.flux-code {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--color-signal);
+  opacity: 0;
+  /* Facteur d'attenuation : sur un petit ecran, les memes fragments occupent
+     proportionnellement bien plus de surface et se mettent a concurrencer le
+     texte. Ils y sont donc plus discrets. */
+  --flux-echelle: 1;
+  animation-name: na-flux;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .flux-code {
+    font-size: 0.62rem;
+    --flux-echelle: 0.5;
+  }
+}
+
+@keyframes na-flux {
+  0% {
+    transform: translate3d(0, 108vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: calc(var(--flux-opacite, 0.08) * var(--flux-echelle, 1));
+  }
+  90% {
+    opacity: calc(var(--flux-opacite, 0.08) * var(--flux-echelle, 1));
+  }
+  100% {
+    transform: translate3d(var(--flux-derive, 0px), -18vh, 0);
+    opacity: 0;
+  }
+}
+
+/* --- Bord parcouru par une lueur ----------------------------------------- */
+.bord-anime {
+  position: relative;
+  isolation: isolate;
+}
+
+.bord-anime::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    transparent 62%,
+    color-mix(in oklab, var(--color-signal) 85%, transparent) 76%,
+    color-mix(in oklab, var(--color-link) 85%, transparent) 84%,
+    transparent 94%
+  );
+  /* Le pourtour est peint, puis evide en son centre : seul le liseré de un
+     pixel subsiste. Les deux raccourcis doivent precéder les deux proprietes
+     de composition — un raccourci pose plus bas les remettrait a « add » et
+     le degrade deborderait sur toute la fiche. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-calm);
+  animation: na-rotation 4.5s linear infinite;
+  /* A l'arret par defaut : animer une propriete personnalisee repeint
+     l'element a chaque trame, et une page porte des dizaines de fiches.
+     La rotation ne demarre donc qu'au survol, la ou elle se voit. */
+  animation-play-state: paused;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bord-anime:hover::before,
+.bord-anime:focus-within::before {
+  opacity: 0.85;
+  animation-play-state: running;
+}
+
+/* Le liseré tourne en permanence sur les quelques surfaces d'appel. */
+.bord-anime-continu::before {
+  opacity: 0.45;
+  animation-play-state: running;
+}
+
+@keyframes na-rotation {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* --- Balayage horizontal : un filet qui parcourt un titre de section ------- */
+.filet-anime {
+  position: relative;
+  overflow: hidden;
+}
+
+.filet-anime::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-signal) 90%, transparent),
+    transparent
+  );
+  animation: na-balayage 3.2s var(--ease-calm) infinite;
+}
+
+@keyframes na-balayage {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+/* --- Pulsation d'un point d'etat ------------------------------------------ */
+.pastille-vivante {
+  position: relative;
+}
+
+.pastille-vivante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: na-onde 2.4s var(--ease-calm) infinite;
+}
+
+@keyframes na-onde {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* --- Elevation au survol des fiches --------------------------------------- */
+.fiche-vivante {
+  transition:
+    transform 320ms var(--ease-calm),
+    background-color 320ms var(--ease-calm);
+}
+
+.fiche-vivante:hover {
+  transform: translateY(-3px);
+}
+
+/* --- Texte en cours de decodage ------------------------------------------- */
+.scramble-actif {
+  color: var(--color-signal);
+}
+
+/* =============================================================================
+   Toutes les couches vivantes s'effacent si l'utilisateur demande moins de
+   mouvement. Une page immersive ne vaut pas un malaise.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .flux-code,
+  .bord-anime::before,
+  .filet-anime::after,
+  .pastille-vivante::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .fiche-vivante,
+  .fiche-vivante:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
