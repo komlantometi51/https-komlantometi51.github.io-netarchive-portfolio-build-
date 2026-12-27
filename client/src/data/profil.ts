@@ -255,7 +255,7 @@ const TRAVAUX_SOURCE: Travail[] = [
     index: "01",
     statut: "En cours",
     titre: "Cyber Range pédagogique : laboratoire d'attaque et de défense",
-    cadre: "Mini-projet — Journées portes ouvertes, 2ᵉ année",
+    cadre: "Mini-projet — Journées portes ouvertes, édition en cours",
     domaine: "Sécurité · Virtualisation",
     resume:
       "Construction d'une plateforme virtuelle isolée reproduisant le réseau d'une petite entreprise, dans laquelle des cyberattaques contrôlées sont lancées à des fins de formation, puis détectées et corrigées. Un terrain d'entraînement destiné aux futurs étudiants en cybersécurité.",
@@ -271,7 +271,7 @@ const TRAVAUX_SOURCE: Travail[] = [
     id: "jpo-cyberattaque",
     index: "01",
     titre: "Simulation de cyberattaque en entreprise",
-    cadre: "Mini-projet — Journées portes ouvertes de l'école",
+    cadre: "Mini-projet — Journées portes ouvertes, édition précédente",
     domaine: "Sécurité · Détection",
     resume:
       "Reconstitution d'un système d'information d'entreprise sur machines virtuelles, puis déroulé d'un scénario d'attaque contre ce système et lecture des alertes depuis une console de supervision centralisée.",
