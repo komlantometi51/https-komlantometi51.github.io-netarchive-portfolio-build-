@@ -165,7 +165,7 @@ const FICHES: Projet[] = [
       },
       {
         host: "PKI",
-        cmd: "openssl genrsa -aes256 -out ca.key 4096\nopenssl req -x509 -new -key ca.key -sha256 -days 3650 -out ca.crt -subj \"/C=TG/O=Polyclinique NOVASANTE/CN=NOVASANTE Root CA\"\nopenssl verify -CAfile ca.crt -untrusted inter.crt dpi-inter.crt",
+        cmd: 'openssl genrsa -aes256 -out ca.key 4096\nopenssl req -x509 -new -key ca.key -sha256 -days 3650 -out ca.crt -subj "/C=TG/O=Polyclinique NOVASANTE/CN=NOVASANTE Root CA"\nopenssl verify -CAfile ca.crt -untrusted inter.crt dpi-inter.crt',
         note: "Racine chiffrée par phrase secrète, puis chaîne de confiance vérifiée jusqu'au certificat du DPI.",
       },
       {
