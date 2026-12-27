@@ -74,8 +74,15 @@ export function Cursus() {
                   <span className="font-mono text-[0.68rem] tracking-[0.14em] text-signal">
                     {travail.index}
                   </span>
-                  <span className="font-mono text-[0.62rem] tracking-[0.12em] text-faint uppercase">
-                    {travail.domaine}
+                  <span className="flex items-center gap-2.5">
+                    {travail.statut && (
+                      <span className="border border-signal/35 px-1.5 py-px font-mono text-[0.58rem] tracking-[0.12em] text-signal uppercase">
+                        {travail.statut}
+                      </span>
+                    )}
+                    <span className="font-mono text-[0.62rem] tracking-[0.12em] text-faint uppercase">
+                      {travail.domaine}
+                    </span>
                   </span>
                 </div>
 

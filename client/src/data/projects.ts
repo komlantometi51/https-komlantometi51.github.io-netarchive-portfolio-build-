@@ -58,6 +58,9 @@ export interface Projet {
   index: string;
   /** Faux pour un gabarit de démonstration. Voir l'en-tete du fichier. */
   reel: boolean;
+  /** Vrai tant que la fiche est en cours de redaction : elle reste dans ce
+   *  fichier mais n'est pas publiee. */
+  brouillon?: boolean;
   title: string;
   category: Categorie;
   summary: string;
@@ -81,7 +84,7 @@ export const CATEGORIES: Categorie[] = [
   "Supervision",
 ];
 
-export const PROJETS: Projet[] = [
+const FICHES: Projet[] = [
   {
     id: "vlsm-quatre-sites",
     index: "01",
@@ -175,6 +178,7 @@ export const PROJETS: Projet[] = [
     id: "jpo-cyberattaque-wazuh",
     index: "02",
     reel: true,
+    brouillon: true,
     title: "Simulation de cyberattaque et détection avec Wazuh",
     category: "Supervision",
     summary:
@@ -670,6 +674,13 @@ export const PROJETS: Projet[] = [
     ],
   },
 ];
+
+/* Les brouillons restent dans le fichier mais ne sont pas publies, et les
+   numeros se recalculent : plus de renumerotation a la main a chaque ajout,
+   donc plus de trou dans la serie quand une fiche est retiree ou ajoutee. */
+export const PROJETS: Projet[] = FICHES.filter(f => !f.brouillon).map(
+  (f, i) => ({ ...f, index: String(i + 1).padStart(2, "0") })
+);
 
 /** Nombre de fiches encore a l'etat de gabarit, et drapeau derive : le site
  *  cesse d'afficher son avertissement des que ce nombre tombe a zero. */

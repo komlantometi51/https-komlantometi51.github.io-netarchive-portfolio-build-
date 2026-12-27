@@ -86,6 +86,7 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Wazuh (SIEM / IDS)",
       "Collecte et corrélation de journaux",
       "Simulation de cyberattaque",
+      "Laboratoire d'entraînement (cyber range)",
       "Lecture d'alertes",
       "Entraînement CTF",
     ],
@@ -111,6 +112,7 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Modélisation relationnelle",
       "Conception de bases de données",
       "SQL",
+      "MySQL",
       "Supabase / PostgreSQL",
     ],
   },
@@ -141,10 +143,14 @@ export const CURSUS: EtapeCursus[] = [
   {
     id: "a1s1",
     periode: "Année 1 — Semestre 1",
-    titre: "Premiers pas : le code et la machine",
+    titre: "Les fondations : le réseau, le code et la machine",
     texte:
-      "Découverte du développement par la pratique, et découverte de l'ordinateur par ses composants. Deux entrées complémentaires sur le même objet.",
+      "Le réseau dès le premier semestre : découper un espace d'adressage, séparer un réseau en VLAN, configurer les équipements. En parallèle, l'ordinateur abordé par ses composants et le développement par la pratique.",
     modules: [
+      "Adressage IP et subnetting",
+      "Séparation d'un réseau en VLAN",
+      "Configuration des équipements réseau",
+      "Premières notions de routage OSPF",
       "Bases du développement web et mobile — HTML, CSS, JavaScript",
       "Initiation à Python",
       "Architecture des ordinateurs",
@@ -153,34 +159,41 @@ export const CURSUS: EtapeCursus[] = [
   {
     id: "a1s2",
     periode: "Année 1 — Semestre 2",
-    titre: "Structurer ce que l'on écrit",
+    titre: "CCNA 1, interconnexions et bases de données",
     texte:
-      "Passage du script empilé à la structure : classes, objets, responsabilités séparées. Python sert de langage d'appui pour cette bascule.",
-    modules: ["Python — approfondissement", "Programmation orientée objet"],
+      "Le programme du CCNA 1 traité en entier, et le premier pas hors d'un réseau isolé : faire dialoguer deux sites distants, avec les premières notions d'EIGRP. Côté développement, passage du script empilé à la structure, et première confrontation aux données durables avec MySQL.",
+    modules: [
+      "CCNA 1 — programme complet",
+      "Interconnexion de deux sites",
+      "Premières notions de routage EIGRP",
+      "Bases de données — conception et réalisation",
+      "MySQL",
+      "Python — approfondissement",
+      "Programmation orientée objet",
+    ],
   },
   {
     id: "a2-sys",
-    periode: "Année 2",
-    titre: "Administration système et bases de données",
+    periode: "Année 2 — Semestre 3",
+    titre: "Administration système en entreprise",
     texte:
-      "Changement d'échelle : on ne configure plus une machine pour soi, mais un parc pour une entreprise, avec les règles et les données qui vont avec.",
+      "Changement d'échelle : on ne configure plus une machine pour soi, mais un parc pour une entreprise, avec les règles qui s'appliquent à tous les postes.",
     modules: [
       "Windows Server — déploiement en entreprise",
       "Stratégies de groupe (GPO)",
-      "Bases de données — conception et réalisation",
     ],
   },
   {
     id: "a2-transmission",
-    periode: "Année 2",
+    periode: "Année 2 — Semestre 3",
     titre: "Transmission et interconnexion des réseaux",
     texte:
-      "Le gros de la configuration réseau : comprendre d'abord comment la donnée circule, puis faire dialoguer des réseaux qui ne se connaissent pas. Beaucoup de temps passé en ligne de commande sur les protocoles de routage.",
+      "Le semestre où tout ce qui n'avait été qu'effleuré est repris en profondeur. Comprendre d'abord comment la donnée circule, puis faire dialoguer des réseaux qui ne se connaissent pas. Beaucoup de temps passé en ligne de commande sur les protocoles de routage.",
     modules: [
-      "Principes de transmission des données",
+      "Principes de transmission des données (NET362)",
       "Interconnexion de réseaux",
       "Commutation : VLAN et trunking 802.1Q",
-      "Adressage IP et VLSM sous GNS3",
+      "Plans d'adressage VLSM sous GNS3",
       "Routage OSPF",
       "Routage EIGRP",
       "Routage BGP",
@@ -191,7 +204,7 @@ export const CURSUS: EtapeCursus[] = [
   },
   {
     id: "a2-securite",
-    periode: "Année 2",
+    periode: "Année 2 — Semestre 3",
     titre: "Sécurité informatique",
     texte:
       "Entrée dans la sécurité par ses deux faces : la théorie qui protège la donnée — chiffrement, menaces, surface d'attaque — et le terrain, où l'on surveille un parc et où l'on regarde une attaque se dérouler.",
@@ -206,7 +219,7 @@ export const CURSUS: EtapeCursus[] = [
   },
   {
     id: "a2-infra",
-    periode: "Année 2",
+    periode: "Année 2 — Semestre 3",
     titre: "Socle d'infrastructure",
     texte:
       "Tout le reste a besoin d'un endroit où tourner. Un hyperviseur porte les machines, des serveurs Debian portent les services, et l'administration de l'ensemble se fait à distance.",
@@ -228,13 +241,32 @@ export interface Travail {
   index: string;
   titre: string;
   cadre: string;
+  /** Mention affichee pour un travail qui n'est pas termine. */
+  statut?: string;
   domaine: string;
   resume: string;
   pile: string[];
   points: string[];
 }
 
-export const TRAVAUX: Travail[] = [
+const TRAVAUX_SOURCE: Travail[] = [
+  {
+    id: "cyber-range",
+    index: "01",
+    statut: "En cours",
+    titre: "Cyber Range pédagogique : laboratoire d'attaque et de défense",
+    cadre: "Mini-projet — Journées portes ouvertes, 2ᵉ année",
+    domaine: "Sécurité · Virtualisation",
+    resume:
+      "Construction d'une plateforme virtuelle isolée reproduisant le réseau d'une petite entreprise, dans laquelle des cyberattaques contrôlées sont lancées à des fins de formation, puis détectées et corrigées. Un terrain d'entraînement destiné aux futurs étudiants en cybersécurité.",
+    pile: ["Virtualisation", "Réseau isolé", "Attaque et défense"],
+    points: [
+      "Reproduction du réseau d'une petite entreprise sur une plateforme virtuelle entièrement isolée : ce qui s'y passe ne peut pas en sortir.",
+      "Déroulé de cyberattaques contrôlées à l'intérieur de ce périmètre, dans un cadre pédagogique.",
+      "Détection des attaques, puis application des contre-mesures qui y répondent.",
+      "Destination du dispositif : servir de terrain d'entraînement aux étudiants en cybersécurité des promotions suivantes.",
+    ],
+  },
   {
     id: "jpo-cyberattaque",
     index: "01",
@@ -374,7 +406,7 @@ export const TRAVAUX: Travail[] = [
     domaine: "Données",
     resume:
       "Passage d'un besoin exprimé en français à un schéma relationnel, puis à une base réellement créée, remplie et interrogée.",
-    pile: ["Modélisation relationnelle", "SQL"],
+    pile: ["Modélisation relationnelle", "MySQL", "SQL"],
     points: [
       "Analyse du besoin, puis identification des entités, des attributs et des relations.",
       "Traduction du modèle en tables, clés primaires et clés étrangères.",
@@ -437,6 +469,13 @@ export const FAMILLES_DEPOT: FamilleDepot[] = [
   "Applications web",
   "Ce site",
 ];
+
+/* Les numeros se recalculent a partir de l'ordre du tableau : inserer un
+   travail en tete ne demande plus de renumeroter les suivants un par un. */
+export const TRAVAUX: Travail[] = TRAVAUX_SOURCE.map((t, i) => ({
+  ...t,
+  index: String(i + 1).padStart(2, "0"),
+}));
 
 export const DEPOTS: Depot[] = [
   {
