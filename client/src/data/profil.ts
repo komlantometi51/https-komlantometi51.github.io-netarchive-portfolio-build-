@@ -268,6 +268,22 @@ const TRAVAUX_SOURCE: Travail[] = [
     ],
   },
   {
+    id: "success-bank-wan",
+    index: "02",
+    titre: "Offre WAN pour SUCCESS BANK : relier les agences au siège",
+    cadre: "Mini-projet 2 — NET362, en binôme avec KOZON Axel",
+    domaine: "Réseaux · WAN",
+    resume:
+      "Étude de cas du module : choisir et chiffrer le routeur du centre de données de Lomé qui relie les agences d'une banque à son siège, par fibre optique, avec un secours sur réseau mobile. Étude sur dossier, sans déploiement.",
+    pile: ["Cisco ISR4461", "WAN", "Fibre optique", "Secours LTE", "Devis"],
+    points: [
+      "Architecture proposée : deux liaisons fibre à 1 Gbit/s et un module LTE activé par une route de priorité inférieure si la fibre tombe.",
+      "Tableau de conformité sur huit exigences, avec la non-conformité signalée : deux alimentations de 650 W au lieu des 1 000 W demandés.",
+      "Devis de 62 482 USD hors taxes, puis coût rendu à Lomé estimé à 60 098 659 FCFA TTC, dont une partie repose sur des hypothèses.",
+      "Fin de vente de la gamme ISR 4000 signalée au client, et Catalyst C8300 proposé comme variante à étudier.",
+    ],
+  },
+  {
     id: "jpo-cyberattaque",
     index: "01",
     titre: "Simulation de cyberattaque en entreprise",
