@@ -250,6 +250,8 @@ export interface Travail {
   resume: string;
   pile: string[];
   points: string[];
+  /** Schéma d'architecture affiché sous la fiche (image dans `public/`). */
+  schema?: { src: string; alt: string; caption: string };
 }
 
 const TRAVAUX_SOURCE: Travail[] = [
@@ -269,6 +271,36 @@ const TRAVAUX_SOURCE: Travail[] = [
       "Détection des attaques, puis application des contre-mesures qui y répondent.",
       "Destination du dispositif : servir de terrain d'entraînement aux étudiants en cybersécurité des promotions suivantes.",
     ],
+  },
+  {
+    id: "novasante-polyclinique",
+    index: "00",
+    titre: "NovaSanté : sécuriser le réseau d'une polyclinique sur deux sites",
+    cadre: "Mini-projet de fin de cours CSEC340 — 2ᵉ année, en groupe",
+    statut: "En cours",
+    domaine: "Sécurité · Réseaux",
+    resume:
+      "Analyse de quatre incidents d'une polyclinique, plan de sécurisation du siège de Lomé et de l'annexe de Tsévié, puis maquette du siège sous GNS3. L'annexe et le tunnel IPsec entre les deux sites sont en cours de montage.",
+    pile: [
+      "GNS3",
+      "pfSense",
+      "Cisco IOSvL2",
+      "ModSecurity (WAF)",
+      "Suricata",
+      "OpenSSL (PKI)",
+      "IPsec",
+    ],
+    points: [
+      "Architecture en sept zones (administration, médical, biomédical, serveurs, invités, DMZ, gestion) avec refus par défaut entre les zones.",
+      "Le dossier patient n'est joignable que par le WAF : poste, puis WAF, puis serveur, sans accès direct.",
+      "Maquette du siège : pfSense, commutateur Cisco avec sécurité des ports, serveur durci, PKI interne et détection passive avec Suricata.",
+      "À venir : annexe de Tsévié construite dans un second projet GNS3 et reliée au siège par un tunnel IPsec.",
+    ],
+    schema: {
+      src: "/novasante-architecture.png",
+      alt: "Architecture physique cible de la polyclinique NovaSanté : site de Lomé, site de Tsévié et tunnel IPsec entre les deux pare-feu.",
+      caption: "Architecture physique cible, siège de Lomé et annexe de Tsévié.",
+    },
   },
   {
     id: "success-bank-wan",

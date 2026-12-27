@@ -112,6 +112,28 @@ export function Cursus() {
                   ))}
                 </ul>
 
+                {travail.schema && (
+                  <figure className="mt-5">
+                    <a
+                      href={travail.schema.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block border border-ink-600 bg-white"
+                    >
+                      <img
+                        src={travail.schema.src}
+                        alt={travail.schema.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full"
+                      />
+                    </a>
+                    <figcaption className="mt-2 font-mono text-[0.66rem] text-muted">
+                      {travail.schema.caption} Cliquer pour agrandir.
+                    </figcaption>
+                  </figure>
+                )}
+
                 <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-ink-700 pt-4">
                   {travail.pile.map(outil => (
                     <li
