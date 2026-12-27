@@ -53,6 +53,13 @@ export interface Commande {
   note?: string;
 }
 
+/** Schéma d'architecture fourni sous forme d'image (dossier `public/`). */
+export interface SchemaImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface Projet {
   id: string;
   index: string;
@@ -69,6 +76,8 @@ export interface Projet {
   date: string;
   tools: string[];
   topology: Topologie;
+  /** Schéma d'architecture complet, affiché sous la topologie simplifiée. */
+  schema?: SchemaImage;
   steps: string[];
   commands: Commande[];
   results: string[];
@@ -85,6 +94,107 @@ export const CATEGORIES: Categorie[] = [
 ];
 
 const FICHES: Projet[] = [
+  {
+    id: "novasante-polyclinique",
+    index: "00",
+    reel: true,
+    title: "NovaSanté : sécurisation du réseau d'une polyclinique",
+    category: "Sécurité",
+    summary:
+      "Projet de fin de cours CSEC340 : analyse de quatre incidents, plan de sécurisation de la polyclinique NovaSanté (siège de Lomé et annexe de Tsévié), puis maquette du siège sous GNS3 avec pare-feu pfSense, WAF, IDS et PKI interne.",
+    objective:
+      "Passer d'un réseau plat à une architecture cloisonnée : zones séparées par VLAN, refus par défaut, point d'entrée unique vers le dossier patient, détection passive et liaison chiffrée entre les deux sites.",
+    difficulty: "Avancé",
+    date: "2026-12",
+    tools: [
+      "GNS3",
+      "pfSense 2.7.2",
+      "Cisco IOSvL2",
+      "ModSecurity + OWASP CRS",
+      "Suricata",
+      "OpenSSL (PKI)",
+      "UFW / Apache",
+      "IPsec IKEv2",
+    ],
+    topology: {
+      nodes: [
+        { id: "fw-lom", label: "LOM-FW-01", kind: "firewall", x: 30, y: 18 },
+        { id: "fw-tse", label: "TSE-FW-01", kind: "firewall", x: 78, y: 18 },
+        { id: "waf", label: "WAF", kind: "server", x: 12, y: 50 },
+        { id: "sw-lom", label: "SW1-LOME", kind: "switch", x: 38, y: 52 },
+        { id: "dpi", label: "DPI", kind: "server", x: 26, y: 84 },
+        { id: "med", label: "PC-MED", kind: "host", x: 50, y: 84 },
+        { id: "sw-tse", label: "TSE-SW-01", kind: "switch", x: 78, y: 52 },
+        { id: "tse-pc", label: "PC annexe", kind: "host", x: 78, y: 84 },
+      ],
+      links: [
+        { from: "fw-lom", to: "fw-tse", dashed: true, label: "IPsec" },
+        { from: "fw-lom", to: "sw-lom" },
+        { from: "sw-lom", to: "waf" },
+        { from: "sw-lom", to: "dpi" },
+        { from: "sw-lom", to: "med" },
+        { from: "fw-tse", to: "sw-tse" },
+        { from: "sw-tse", to: "tse-pc" },
+      ],
+    },
+    schema: {
+      src: "/novasante-architecture.png",
+      alt: "Architecture physique cible de la polyclinique NovaSanté : site de Lomé (pare-feu, DMZ avec WAF, commutateur cœur, zones Administration, Médical, Biomédical, Serveurs, Invités, Gestion), site de Tsévié et tunnel IPsec entre les deux pare-feu.",
+      caption:
+        "Architecture physique cible : siège de Lomé, annexe de Tsévié et tunnel IPsec site à site.",
+    },
+    steps: [
+      "Analyse de quatre incidents (rançongiciel, fraude au virement, clés USB piégées, fuite de résultats) et classement de dix risques par probabilité et impact.",
+      "Conception de l'architecture : sept zones (administration, médical, biomédical, serveurs, invités, DMZ, gestion), plan d'adressage 10.1.0.0/16 pour Lomé et 10.2.0.0/16 pour Tsévié, matrice de flux avec refus par défaut.",
+      "Maquette du siège sous GNS3 : pare-feu pfSense avec une carte par zone, commutateur Cisco IOSvL2 avec sécurité des ports, serveur du dossier patient (DPI) et WAF devant lui.",
+      "Mise en place d'une PKI interne (autorité racine, autorité intermédiaire, certificat du serveur, révocation et CRL) et passage du DPI en HTTPS.",
+      "Durcissement du serveur : pare-feu UFW, SSH restreint au VLAN de gestion, services inutiles désactivés, bannière Apache réduite.",
+      "Détection passive avec Suricata : règles sur l'écho ICMP et sur les mots de passe envoyés en clair.",
+      "En cours : construction de l'annexe de Tsévié dans un second projet GNS3, puis tunnel IPsec entre les deux pare-feu par un réseau commun.",
+    ],
+    commands: [
+      {
+        host: "SW1-LOME",
+        cmd: "interface GigabitEthernet0/0\n description PC-MED\n switchport access vlan 20\n switchport mode access\n switchport port-security mac-address sticky\n switchport port-security\n spanning-tree portfast edge\n spanning-tree bpduguard enable",
+        note: "Un poste par port : adresse MAC apprise, BPDU guard contre les boucles.",
+      },
+      {
+        host: "pfSense",
+        cmd: "MEDICAL : Pass ICMP echo -> 10.1.40.10\nMEDICAL : Pass TCP 443 -> 10.1.60.10 (WAF)\nMEDICAL : Block any -> BIOMED net (journalisé)\nINVITES : Block any -> RFC1918 (journalisé) ; Pass any -> any\nBIOMED et SERVEURS : aucune règle (refus par défaut)",
+        note: "Les soignants atteignent le dossier patient uniquement par le WAF ; les invités n'ont qu'Internet.",
+      },
+      {
+        host: "PKI",
+        cmd: "openssl genrsa -aes256 -out ca.key 4096\nopenssl req -x509 -new -key ca.key -sha256 -days 3650 -out ca.crt -subj \"/C=TG/O=Polyclinique NOVASANTE/CN=NOVASANTE Root CA\"\nopenssl verify -CAfile ca.crt -untrusted inter.crt dpi-inter.crt",
+        note: "Racine chiffrée par phrase secrète, puis chaîne de confiance vérifiée jusqu'au certificat du DPI.",
+      },
+      {
+        host: "SERVEUR",
+        cmd: "sudo ufw default deny incoming\nsudo ufw allow from 10.1.99.0/24 to any port 22 proto tcp\nsudo ufw allow from 10.1.60.10 to any port 443 proto tcp\nsudo ufw --force enable",
+        note: "Seuls la gestion (SSH) et le WAF (HTTPS) atteignent le serveur.",
+      },
+      {
+        host: "WAF",
+        cmd: "<VirtualHost *:443>\n    ServerName dpi.novasante.local\n    SSLEngine on\n    SSLProxyEngine on\n    ProxyPass / https://dpi.novasante.local/\n</VirtualHost>\n# /etc/modsecurity/modsecurity.conf : SecRuleEngine On",
+        note: "Le WAF termine le HTTPS et filtre avec ModSecurity avant de relayer vers le DPI.",
+      },
+    ],
+    results: [
+      "Un visiteur du Wi-Fi invités n'atteint ni le dossier patient ni l'IRM.",
+      "Un appareil inconnu branché sur une prise est coupé par la sécurité des ports.",
+      "Un mot de passe envoyé en HTTP se lit à l'écran, alors qu'il est illisible une fois le trafic chiffré ; Suricata signale l'envoi en clair.",
+      "Deux attaques courantes contre l'application sont bloquées par le WAF et une activité suspecte est signalée.",
+      "Après durcissement, le serveur n'expose plus que les ports 22 et 443 (contre 22, 80 et 443), avec 53 services actifs au lieu de 57.",
+    ],
+    challenges: [
+      "Le poste Windows 7 de l'IRM ne peut être ni mis à jour ni remplacé avant deux ans.",
+      "Relier la maquette du siège à celle de l'annexe, montées sur deux machines différentes.",
+    ],
+    solutions: [
+      "Isolement dans un VLAN sans Internet, USB bloqué et liste d'autorisation d'applications : le risque est réduit sans disparaître.",
+      "Un réseau commun par câble Ethernet via un nœud Cloud GNS3, avec les WAN des deux pfSense en 192.168.100.0/24, puis un tunnel IPsec par certificats.",
+    ],
+  },
   {
     id: "vlsm-quatre-sites",
     index: "01",

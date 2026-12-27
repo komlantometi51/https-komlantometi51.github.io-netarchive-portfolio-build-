@@ -97,6 +97,29 @@ export function ProjectDrawer({
                 <div className="h-[230px] border border-ink-600 bg-ink-900/60 sm:h-[280px]">
                   <Topology topologie={projet.topology} detaille />
                 </div>
+                {projet.schema && (
+                  <figure className="mt-4">
+                    <a
+                      href={projet.schema.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block border border-ink-600 bg-white"
+                    >
+                      <img
+                        src={projet.schema.src}
+                        alt={projet.schema.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full"
+                      />
+                    </a>
+                    {projet.schema.caption && (
+                      <figcaption className="mt-2 font-mono text-[0.68rem] tracking-[0.06em] text-muted">
+                        {projet.schema.caption} Cliquer pour agrandir.
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
               </Section>
 
               <Section titre="Outils">
