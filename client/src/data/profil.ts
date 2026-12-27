@@ -641,7 +641,6 @@ export const DEPOTS: Depot[] = [
     pile: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     periode: "2025 — 2026",
     restreint: true,
-    demo: "https://komlantometi51.github.io/maurice-picasso-2026/video.html",
   },
   {
     id: "netarchive",
