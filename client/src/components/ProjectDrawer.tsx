@@ -147,39 +147,50 @@ export function ProjectDrawer({
                 </ul>
               </Section>
 
-              <div className="grid gap-6 sm:grid-cols-2">
+              {projet.challenges.length === 0 &&
+              projet.solutions.length === 0 ? (
                 <Section titre="Difficultés">
-                  <ul className="space-y-2">
-                    {projet.challenges.map((difficulté, i) => (
-                      <li key={i} className="flex gap-3">
-                        <AlertTriangle
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[0.88rem] leading-relaxed text-chalk-dim">
-                          {difficulté}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-[0.88rem] leading-relaxed text-muted">
+                    Aucun incident n'a été consigné pour ce travail. Plutôt que
+                    d'en inventer un, la rubrique reste vide : elle sera
+                    complétée à partir des notes de séance.
+                  </p>
                 </Section>
+              ) : (
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Section titre="Difficultés">
+                    <ul className="space-y-2">
+                      {projet.challenges.map((difficulté, i) => (
+                        <li key={i} className="flex gap-3">
+                          <AlertTriangle
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[0.88rem] leading-relaxed text-chalk-dim">
+                            {difficulté}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
 
-                <Section titre="Solutions">
-                  <ul className="space-y-2">
-                    {projet.solutions.map((solution, i) => (
-                      <li key={i} className="flex gap-3">
-                        <Wrench
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-link"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[0.88rem] leading-relaxed text-chalk-dim">
-                          {solution}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </Section>
-              </div>
+                  <Section titre="Solutions">
+                    <ul className="space-y-2">
+                      {projet.solutions.map((solution, i) => (
+                        <li key={i} className="flex gap-3">
+                          <Wrench
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-link"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[0.88rem] leading-relaxed text-chalk-dim">
+                            {solution}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                </div>
+              )}
             </div>
           )}
 

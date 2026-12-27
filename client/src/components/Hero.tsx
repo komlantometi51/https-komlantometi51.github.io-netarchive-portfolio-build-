@@ -14,9 +14,13 @@ export interface Chiffre {
 
 export function Hero({
   demo,
+  nbDemo,
+  nbTotal,
   chiffres,
 }: {
   demo: boolean;
+  nbDemo: number;
+  nbTotal: number;
   chiffres: Chiffre[];
 }) {
   return (
@@ -88,11 +92,12 @@ export function Hero({
                 <span className="font-mono text-[0.72rem] tracking-[0.12em] text-warn uppercase">
                   Note —{" "}
                 </span>
-                les fiches actuellement publiées sont des gabarits de
-                démonstration. Les sujets sont des travaux pratiques standards,
-                mais les résultats et les incidents décrits ne relatent pas un
-                travail réellement effectué. Le parcours, les mini-projets et
-                les dépôts présentés plus bas, eux, sont réels.
+                {nbDemo} des {nbTotal} fiches du catalogue sont encore des
+                gabarits de démonstration, signalés comme tels sur chaque carte.
+                Leurs sujets sont des travaux pratiques standards, mais les
+                résultats et les incidents décrits ne relatent pas un travail
+                réellement effectué. Les fiches non signalées, le parcours, les
+                mini-projets et les dépôts présentés plus bas, eux, sont réels.
               </p>
             )}
           </div>

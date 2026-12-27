@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
    Si l'utilisateur demande moins d'animation, tout est affiche d'emblee. */
 
 const VITESSE_MS = 16;
+/** Duree visee pour derouler l'ensemble des commandes d'une fiche. */
+const DUREE_CIBLE_MS = 6500;
 
 interface Props {
   commandes: Commande[];
@@ -18,6 +20,12 @@ interface Props {
 export function CommandBlock({ commandes, actif }: Props) {
   const mouvementReduit = useReducedMotion();
   const total = commandes.reduce((n, c) => n + c.cmd.length, 0);
+
+  // Nombre de caracteres ajoutes par pas. Sans cela, une fiche qui porte un
+  // tableau d'adressage complet mettrait une dizaine de secondes a se
+  // derouler, alors qu'une fiche breve serait finie en deux : le pas s'ajuste
+  // pour que toutes tiennent dans la meme duree.
+  const pas = Math.max(2, Math.ceil(total / (DUREE_CIBLE_MS / VITESSE_MS)));
 
   const [curseur, setCurseur] = useState(mouvementReduit ? total : 0);
   const [enLecture, setEnLecture] = useState(!mouvementReduit);
@@ -39,13 +47,13 @@ export function CommandBlock({ commandes, actif }: Props) {
   useEffect(() => {
     if (!actif || !enLecture || curseur >= total) return;
     timer.current = window.setTimeout(
-      () => setCurseur(c => Math.min(c + 2, total)),
+      () => setCurseur(c => Math.min(c + pas, total)),
       VITESSE_MS
     );
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [actif, enLecture, curseur, total]);
+  }, [actif, enLecture, curseur, total, pas]);
 
   const termine = curseur >= total;
 

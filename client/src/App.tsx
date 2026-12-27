@@ -16,6 +16,7 @@ import { ProjectGrid } from "@/components/ProjectGrid";
 import { TexteDecode } from "@/components/TexteDecode";
 import {
   CATALOGUE_EST_DEMO,
+  NB_FICHES_DEMO,
   PROJETS,
   type Categorie,
   type Projet,
@@ -123,7 +124,12 @@ export default function App() {
         <Header demo={CATALOGUE_EST_DEMO} />
 
         <main>
-          <Hero demo={CATALOGUE_EST_DEMO} chiffres={chiffres} />
+          <Hero
+            demo={CATALOGUE_EST_DEMO}
+            nbDemo={NB_FICHES_DEMO}
+            nbTotal={PROJETS.length}
+            chiffres={chiffres}
+          />
 
           <Profil />
 

@@ -1,18 +1,22 @@
 /* =============================================================================
    CATALOGUE NETARCHIVE
    -----------------------------------------------------------------------------
-   IMPORTANT — CONTENU D'EXEMPLE
-   Les fiches ci-dessous sont des gabarits de démonstration : les sujets sont des
-   TP réseau standards, mais les dates, resultats, difficultés et solutions ne
-   decrivent PAS un travail réellement realise. Remplace chaque objet par tes
-   vrais TP avant de presenter le site a un recruteur, puis passe
-   CATALOGUE_EST_DEMO a false pour retirer le bandeau « demo » du site.
+   Chaque fiche porte un drapeau `reel` :
+
+   — `reel: true`  : travail réellement mené, dont le contenu provient des notes
+     ou du dépôt correspondant. La fiche s'affiche sans reserve.
+   — `reel: false` : gabarit de démonstration. Le sujet est un TP réseau
+     standard, mais les dates, resultats, difficultés et solutions ne decrivent
+     PAS un travail realise. La fiche porte alors une mention visible, et le
+     bandeau d'avertissement du site reste affiche.
+
+   Le bandeau disparait de lui-meme quand plus aucune fiche n'est un gabarit :
+   il n'y a pas d'interrupteur a basculer a la main, donc pas de risque de
+   presenter du contenu fictif comme authentique par simple oubli.
 
    Pour ajouter un TP : duplique un objet, garde la même forme, fournis tes
    propres `commands`, `steps`, `results` et ta propre `topology`.
    ========================================================================== */
-
-export const CATALOGUE_EST_DEMO = true;
 
 export type Categorie =
   "Commutation" | "Routage" | "Services" | "Sécurité" | "Supervision";
@@ -52,6 +56,8 @@ export interface Commande {
 export interface Projet {
   id: string;
   index: string;
+  /** Faux pour un gabarit de démonstration. Voir l'en-tete du fichier. */
+  reel: boolean;
   title: string;
   category: Categorie;
   summary: string;
@@ -77,8 +83,98 @@ export const CATEGORIES: Categorie[] = [
 
 export const PROJETS: Projet[] = [
   {
-    id: "vlan-segmentation",
+    id: "vlsm-quatre-sites",
     index: "01",
+    reel: true,
+    title: "Plan d'adressage VLSM sur quatre sites",
+    category: "Routage",
+    summary:
+      "Découpage d'un bloc /24 en sous-réseaux de tailles variables pour quatre sites et quatre liaisons de transit, puis configuration des routeurs et routage OSPF sous GNS3.",
+    objective:
+      "Concevoir le plan d'adressage d'un réseau d'entreprise à quatre sites, en taillant chaque sous-réseau à son besoin réel plutôt qu'en découpant le bloc en parts égales.",
+    difficulty: "Intermédiaire",
+    date: "2026-08",
+    tools: ["GNS3", "Cisco IOS", "c7200 / c3725", "VLSM", "OSPFv2"],
+    topology: {
+      nodes: [
+        { id: "r1", label: "R1", kind: "router", x: 32, y: 30 },
+        { id: "r2", label: "R2", kind: "router", x: 68, y: 30 },
+        { id: "r3", label: "R3", kind: "router", x: 32, y: 68 },
+        { id: "r4", label: "R4", kind: "router", x: 68, y: 68 },
+        { id: "l1", label: "/26", kind: "host", x: 9, y: 14 },
+        { id: "l2", label: "/27", kind: "host", x: 91, y: 14 },
+        { id: "l3", label: "/28", kind: "host", x: 9, y: 86 },
+        { id: "l4", label: "/28", kind: "host", x: 91, y: 86 },
+      ],
+      links: [
+        { from: "r1", to: "r2", label: ".128/30" },
+        { from: "r1", to: "r3", label: ".132/30" },
+        { from: "r2", to: "r4", label: ".136/30" },
+        { from: "r3", to: "r4", label: ".140/30" },
+        { from: "r1", to: "l1" },
+        { from: "r2", to: "l2" },
+        { from: "r3", to: "l3" },
+        { from: "r4", to: "l4" },
+      ],
+    },
+    steps: [
+      "Relevé du besoin : quatre sites de 60, 30, 12 et 12 hôtes, et quatre liaisons de transit entre routeurs.",
+      "Découpage du bloc 192.168.10.0/24 en VLSM, du plus grand besoin au plus petit, pour ne pas gaspiller d'adresses.",
+      "Documentation du plan : réseau, masque, plage utile et adresse de diffusion pour chacun des huit segments.",
+      "Configuration des quatre routeurs Cisco sous GNS3 : liaisons de transit en /30, réseau du site porté par une interface de bouclage.",
+      "Activation d'OSPF sur les quatre routeurs pour que les sites se joignent entre eux.",
+      "Contrôle de bout en bout au ping, depuis un site jusqu'au site opposé.",
+    ],
+    commands: [
+      {
+        host: "Plan",
+        cmd: "LAN site 1   60 hôtes   192.168.10.0/26    .1   à .62    bc .63\nLAN site 2   30 hôtes   192.168.10.64/27   .65  à .94    bc .95\nLAN site 3   12 hôtes   192.168.10.96/28   .97  à .110   bc .111\nLAN site 4   12 hôtes   192.168.10.112/28  .113 à .126   bc .127\nWAN R1-R2     2 hôtes   192.168.10.128/30  .129 à .130   bc .131\nWAN R1-R3     2 hôtes   192.168.10.132/30  .133 à .134   bc .135\nWAN R2-R4     2 hôtes   192.168.10.136/30  .137 à .138   bc .139\nWAN R3-R4     2 hôtes   192.168.10.140/30  .141 à .142   bc .143",
+        note: "Le découpage part du plus gros besoin : un /26 pour 60 hôtes, puis /27, /28, /28, et des /30 pour les liaisons.",
+      },
+      {
+        host: "R1",
+        cmd: "conf t\nint f0/0\n ip address 192.168.10.129 255.255.255.252\n no shut\nint f1/0\n ip address 192.168.10.133 255.255.255.252\n no shut\nint loopback 0\n ip address 192.168.10.1 255.255.255.192",
+        note: "Deux liaisons de transit en /30, et le réseau du site 1 en /26.",
+      },
+      {
+        host: "R2",
+        cmd: "conf t\nint f0/0\n ip address 192.168.10.130 255.255.255.252\n no shut\nint f1/0\n ip address 192.168.10.137 255.255.255.252\n no shut\nint loopback 0\n ip address 192.168.10.65 255.255.255.224",
+        note: "Site 2 en /27 : trente hôtes.",
+      },
+      {
+        host: "R3",
+        cmd: "conf t\nint f1/0\n ip address 192.168.10.134 255.255.255.252\n no shut\nint f0/0\n ip address 192.168.10.141 255.255.255.252\n no shut\nint loopback 0\n ip address 192.168.10.97 255.255.255.240",
+        note: "Site 3 en /28 : douze hôtes.",
+      },
+      {
+        host: "R4",
+        cmd: "conf t\nint f0/0\n ip address 192.168.10.138 255.255.255.252\n no shut\nint f1/0\n ip address 192.168.10.142 255.255.255.252\n no shut\nint loopback 0\n ip address 192.168.10.113 255.255.255.240",
+        note: "Site 4 en /28, fermant la boucle entre R2 et R3.",
+      },
+      {
+        host: "R1 · R2 · R3 · R4",
+        cmd: "conf t\nrouter ospf 1\n network 192.168.10.0 0.0.0.255 area 0",
+        note: "Une seule commande, identique sur les quatre routeurs : tous les segments sont tirés du même /24.",
+      },
+      {
+        host: "R1",
+        cmd: "ping 192.168.10.113",
+        note: "Depuis R1 vers le réseau du site 4, à l'autre bout de la maquette : le test qui valide à la fois le plan et le routage.",
+      },
+    ],
+    results: [
+      "Le bloc /24 couvre les quatre sites et les quatre liaisons de transit sans aucun sous-réseau surdimensionné.",
+      "La plus grande plage, un /26, va au site de 60 hôtes ; les deux sites de 12 hôtes tiennent chacun sur un /28.",
+      "Chaque liaison entre routeurs tient sur un /30 : deux adresses utiles, exactement ce que demande un lien point à point.",
+      "Le réseau de chaque site est porté par une interface de bouclage, ce qui permet de valider le plan sans câbler de poste.",
+    ],
+    challenges: [],
+    solutions: [],
+  },
+  {
+    id: "vlan-segmentation",
+    index: "02",
+    reel: false,
     title: "Segmentation VLAN et routage inter-VLAN",
     category: "Commutation",
     summary:
@@ -155,7 +251,8 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "ospf-multiaire",
-    index: "02",
+    index: "03",
+    reel: false,
     title: "OSPF multi-aires et résumé de routes",
     category: "Routage",
     summary:
@@ -231,7 +328,8 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "dhcp-dns",
-    index: "03",
+    index: "04",
+    reel: false,
     title: "Socle DHCP et résolution DNS interne",
     category: "Services",
     summary:
@@ -306,7 +404,8 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "pare-feu-nat",
-    index: "04",
+    index: "05",
+    reel: false,
     title: "Pare-feu avec état et traduction d'adresses",
     category: "Sécurité",
     summary:
@@ -379,7 +478,8 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "vpn-ipsec",
-    index: "05",
+    index: "06",
+    reel: false,
     title: "Tunnel IPsec site à site",
     category: "Sécurité",
     summary:
@@ -455,7 +555,8 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "supervision",
-    index: "06",
+    index: "07",
+    reel: false,
     title: "Supervision et métrologie du parc",
     category: "Supervision",
     summary:
@@ -524,3 +625,8 @@ export const PROJETS: Projet[] = [
     ],
   },
 ];
+
+/** Nombre de fiches encore a l'etat de gabarit, et drapeau derive : le site
+ *  cesse d'afficher son avertissement des que ce nombre tombe a zero. */
+export const NB_FICHES_DEMO = PROJETS.filter(p => !p.reel).length;
+export const CATALOGUE_EST_DEMO = NB_FICHES_DEMO > 0;

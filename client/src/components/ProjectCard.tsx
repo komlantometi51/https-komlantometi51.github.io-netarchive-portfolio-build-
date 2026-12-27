@@ -36,9 +36,16 @@ export function ProjectCard({
           <span className="font-mono text-[0.64rem] tracking-[0.14em] text-faint uppercase">
             Index / {projet.index}
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.14em] text-link uppercase">
-            <span className="pastille-vivante h-1.5 w-1.5 rounded-full bg-signal" />
-            {projet.category}
+          <span className="flex items-center gap-2.5">
+            {!projet.reel && (
+              <span className="border border-warn/35 px-1.5 py-px font-mono text-[0.58rem] tracking-[0.12em] text-warn uppercase">
+                Gabarit
+              </span>
+            )}
+            <span className="flex items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.14em] text-link uppercase">
+              <span className="pastille-vivante h-1.5 w-1.5 rounded-full bg-signal" />
+              {projet.category}
+            </span>
           </span>
         </div>
 
