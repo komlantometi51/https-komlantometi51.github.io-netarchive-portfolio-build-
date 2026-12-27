@@ -132,19 +132,26 @@ export function ProjectDrawer({
               </div>
 
               <Section titre="Résultats">
-                <ul className="space-y-2">
-                  {projet.results.map((résultat, i) => (
-                    <li key={i} className="flex gap-3">
-                      <CheckCircle2
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal"
-                        aria-hidden="true"
-                      />
-                      <span className="text-[0.9rem] leading-relaxed text-chalk-dim">
-                        {résultat}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {projet.results.length === 0 ? (
+                  <p className="text-[0.88rem] leading-relaxed text-muted">
+                    Les résultats de ce travail n'ont pas encore été reportés
+                    ici.
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {projet.results.map((résultat, i) => (
+                      <li key={i} className="flex gap-3">
+                        <CheckCircle2
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal"
+                          aria-hidden="true"
+                        />
+                        <span className="text-[0.9rem] leading-relaxed text-chalk-dim">
+                          {résultat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Section>
 
               {projet.challenges.length === 0 &&

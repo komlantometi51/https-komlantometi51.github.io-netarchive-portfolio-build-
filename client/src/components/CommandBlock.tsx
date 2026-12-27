@@ -70,6 +70,21 @@ export function CommandBlock({ commandes, actif }: Props) {
   // Decoupe le budget de caracteres entre les commandes successives.
   let restant = curseur;
 
+  // Une fiche peut etre publiee avant que ses commandes aient ete relevees.
+  // On le dit, plutot que d'afficher un bloc vide ou d'inventer une commande.
+  if (commandes.length === 0) {
+    return (
+      <div>
+        <span className="label">Commandes</span>
+        <p className="mt-3 border border-dashed border-ink-500 px-4 py-3.5 text-[0.88rem] leading-relaxed text-muted">
+          Les commandes de ce travail n'ont pas encore été reportées ici. Elles
+          le seront à partir du compte rendu de séance, telles qu'elles ont été
+          jouées.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-4">

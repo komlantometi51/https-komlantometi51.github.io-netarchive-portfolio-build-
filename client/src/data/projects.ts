@@ -172,8 +172,53 @@ export const PROJETS: Projet[] = [
     solutions: [],
   },
   {
-    id: "vlan-segmentation",
+    id: "jpo-cyberattaque-wazuh",
     index: "02",
+    reel: true,
+    title: "Simulation de cyberattaque et détection avec Wazuh",
+    category: "Supervision",
+    summary:
+      "Reconstitution d'un système d'information d'entreprise sur machines virtuelles, déploiement d'une console de détection Wazuh, puis déroulé d'un scénario d'attaque contre ce système devant le public des portes ouvertes.",
+    objective:
+      "Montrer qu'une attaque laisse des traces, et que ces traces se lisent : faire remonter les journaux de postes Windows et Linux vers une console unique, puis y retrouver le scénario d'attaque au moment où il se déroule.",
+    difficulty: "Avancé",
+    date: "",
+    tools: [
+      "Wazuh",
+      "Ubuntu Server",
+      "Windows Server",
+      "Windows 10",
+      "Ubuntu Desktop",
+      "Virtualisation",
+    ],
+    topology: {
+      nodes: [
+        { id: "wazuh", label: "WAZUH", kind: "server", x: 50, y: 18 },
+        { id: "winsrv", label: "WIN-SRV", kind: "server", x: 16, y: 70 },
+        { id: "win10", label: "WIN-10", kind: "host", x: 50, y: 84 },
+        { id: "ubuntu", label: "UBUNTU", kind: "host", x: 84, y: 70 },
+      ],
+      links: [
+        { from: "wazuh", to: "winsrv", dashed: true, label: "agent" },
+        { from: "wazuh", to: "win10", dashed: true, label: "agent" },
+        { from: "wazuh", to: "ubuntu", dashed: true, label: "agent" },
+      ],
+    },
+    steps: [
+      "Montage de la maquette d'entreprise sur machines virtuelles : un serveur sous Windows Server, un poste utilisateur sous Windows 10, un poste sous Ubuntu Desktop et un serveur sous Ubuntu Server.",
+      "Déploiement du SIEM / IDS Wazuh sur l'Ubuntu Server, qui tient le rôle de console de supervision du parc.",
+      "Raccordement des machines Windows et Linux au collecteur, pour que leurs journaux remontent vers la console.",
+      "Déroulé du scénario d'attaque contre le système d'information reconstitué.",
+      "Lecture des alertes remontées dans Wazuh, puis explication du déroulé devant le public des portes ouvertes.",
+    ],
+    commands: [],
+    results: [],
+    challenges: [],
+    solutions: [],
+  },
+  {
+    id: "vlan-segmentation",
+    index: "03",
     reel: false,
     title: "Segmentation VLAN et routage inter-VLAN",
     category: "Commutation",
@@ -251,7 +296,7 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "ospf-multiaire",
-    index: "03",
+    index: "04",
     reel: false,
     title: "OSPF multi-aires et résumé de routes",
     category: "Routage",
@@ -328,7 +373,7 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "dhcp-dns",
-    index: "04",
+    index: "05",
     reel: false,
     title: "Socle DHCP et résolution DNS interne",
     category: "Services",
@@ -404,7 +449,7 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "pare-feu-nat",
-    index: "05",
+    index: "06",
     reel: false,
     title: "Pare-feu avec état et traduction d'adresses",
     category: "Sécurité",
@@ -478,7 +523,7 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "vpn-ipsec",
-    index: "06",
+    index: "07",
     reel: false,
     title: "Tunnel IPsec site à site",
     category: "Sécurité",
@@ -555,7 +600,7 @@ export const PROJETS: Projet[] = [
   },
   {
     id: "supervision",
-    index: "07",
+    index: "08",
     reel: false,
     title: "Supervision et métrologie du parc",
     category: "Supervision",

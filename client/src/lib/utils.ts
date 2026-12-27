@@ -7,6 +7,9 @@ export function cn(...inputs: ClassValue[]) {
 
 /** Formate 2025-03 en « mars 2025 ». */
 export function formatMois(valeur: string): string {
+  // Une fiche en cours de rédaction peut ne pas encore porter sa date : mieux
+  // vaut l'annoncer que laisser un blanc ou inventer un mois.
+  if (valeur.trim() === "") return "date à préciser";
   const [annee, mois] = valeur.split("-");
   if (!annee || !mois) return valeur;
   const date = new Date(Number(annee), Number(mois) - 1, 1);
