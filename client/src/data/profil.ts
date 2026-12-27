@@ -346,6 +346,11 @@ const TRAVAUX_SOURCE: Travail[] = [
       "Déploiement de la sonde de détection, Wazuh tenant le rôle de console de supervision du parc, alimentée par les journaux des machines Windows et Linux.",
       "Attaque menée depuis un poste Kali Linux placé en bordure du réseau, puis lecture des alertes et explication du déroulé devant le public des portes ouvertes.",
     ],
+    schema: {
+      src: "/jpo-architecture.png",
+      alt: "Architecture de l'entreprise simulée : Internet, modem, pare-feu avec le poste Kali Linux, routeur, trois commutateurs, postes et point d'accès Cisco, sonde IDS/IPS, machine Metasploitable et serveur Active Directory.",
+      caption: "Architecture de l'entreprise simulée et poste d'attaque Kali Linux.",
+    },
   },
   {
     id: "interconnexion-routage",
