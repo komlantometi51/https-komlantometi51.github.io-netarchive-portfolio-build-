@@ -52,6 +52,7 @@ export const COMPETENCES: GroupeCompetence[] = [
       "Principes de transmission des données",
       "Voix sur IP",
       "FreePBX",
+      "QoS",
       "Cisco IOS",
       "GNS3",
       "Packet Tracer",
@@ -185,6 +186,7 @@ export const CURSUS: EtapeCursus[] = [
       "Routage BGP",
       "Technologie voix sur IP",
       "Téléphonie FreePBX",
+      "Qualité de service (QoS)",
     ],
   },
   {
