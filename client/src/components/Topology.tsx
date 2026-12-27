@@ -71,17 +71,6 @@ export function Topology({
               strokeDasharray={lien.dashed ? "2.4 1.8" : undefined}
               vectorEffect="non-scaling-stroke"
             />
-            {detaille && lien.label ? (
-              <text
-                x={(a.x + b.x) / 2}
-                y={(a.y + b.y) / 2 - 1.6}
-                textAnchor="middle"
-                fill="var(--color-faint)"
-                style={{ font: "500 3px var(--font-mono)" }}
-              >
-                {lien.label}
-              </text>
-            ) : null}
           </g>
         );
       })}
@@ -124,6 +113,36 @@ export function Topology({
           </g>
         );
       })}
+
+      {/* Etiquettes des liens, peintes par-dessus les noeuds. Un lien court
+          passe entre deux boites : l'etiquette est poussee du cote libre,
+          perpendiculairement au trait, et cernee d'un halo pour rester
+          lisible si elle croise une ligne. */}
+      {detaille &&
+        topologie.links.map((lien, i) => {
+          const a = noeuds.get(lien.from);
+          const b = noeuds.get(lien.to);
+          if (!a || !b || !lien.label) return null;
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          const vertical = Math.abs(b.y - a.y) >= Math.abs(b.x - a.x);
+          return (
+            <text
+              key={`e-${i}`}
+              x={vertical ? mx - 1.8 : mx}
+              y={vertical ? my + 1 : my - 1.9}
+              textAnchor={vertical ? "end" : "middle"}
+              fill="var(--color-faint)"
+              stroke="var(--color-ink-900)"
+              strokeWidth="1.1"
+              paintOrder="stroke"
+              strokeLinejoin="round"
+              style={{ font: "500 3px var(--font-mono)" }}
+            >
+              {lien.label}
+            </text>
+          );
+        })}
     </svg>
   );
 }
