@@ -272,6 +272,11 @@ const TRAVAUX_SOURCE: Travail[] = [
       "Détection des attaques, puis application des contre-mesures qui y répondent.",
       "Destination du dispositif : servir de terrain d'entraînement aux étudiants en cybersécurité des promotions suivantes.",
     ],
+    schema: {
+      src: "/cyber-range-architecture.png",
+      alt: "Architecture du Cyber Range : quatre zones isolées (attaquant Kali Linux, DMZ avec DVWA et Metasploitable 2, LAN avec Windows Server et clients, supervision Wazuh) reliées par un seul pare-feu pfSense avec Suricata.",
+      caption: "Architecture du Cyber Range : quatre zones, un seul point de passage, le pare-feu pfSense.",
+    },
   },
   {
     id: "novasante-polyclinique",
