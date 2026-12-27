@@ -94,11 +94,17 @@ export function ProjectDrawer({
               </Section>
 
               <Section titre="Topologie">
-                <div className="h-[230px] border border-ink-600 bg-ink-900/60 sm:h-[280px]">
-                  <Topology topologie={projet.topology} detaille />
-                </div>
+                {/* Quand la fiche porte le schema d'origine, c'est lui qui est
+                    montre : le trace vectoriel n'en serait qu'une redite. Il
+                    reste la vignette de la carte et le schema du PDF, ou une
+                    image de cette finesse serait illisible. */}
+                {!projet.schema && (
+                  <div className="h-[230px] border border-ink-600 bg-ink-900/60 sm:h-[280px]">
+                    <Topology topologie={projet.topology} detaille />
+                  </div>
+                )}
                 {projet.schema && (
-                  <figure className="mt-4">
+                  <figure>
                     <a
                       href={projet.schema.src}
                       target="_blank"
