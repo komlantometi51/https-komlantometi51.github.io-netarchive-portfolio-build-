@@ -115,7 +115,7 @@ export function Cursus() {
                 {travail.schema && (
                   <figure className="mt-5">
                     <a
-                      href={travail.schema.href ?? travail.schema.src}
+                      href={travail.schema.src}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block border border-ink-600 bg-white"
@@ -130,10 +130,29 @@ export function Cursus() {
                     </a>
                     <figcaption className="mt-2 font-mono text-[0.66rem] text-muted">
                       {travail.schema.caption}{" "}
-                      {travail.schema.href
-                        ? "Cliquer pour ouvrir le dossier complet."
-                        : "Cliquer pour agrandir."}
+                      Cliquer pour agrandir.
                     </figcaption>
+                    {travail.schema.href && (
+                      <details className="mt-3 border border-ink-600 bg-ink-850/60">
+                        <summary className="cursor-pointer px-3 py-2 font-mono text-[0.68rem] tracking-[0.1em] text-signal uppercase">
+                          Afficher le dossier complet
+                        </summary>
+                        <a
+                          href={travail.schema.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block bg-white"
+                        >
+                          <img
+                            src={travail.schema.href}
+                            alt={`Dossier complet : ${travail.titre}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-auto w-full"
+                          />
+                        </a>
+                      </details>
+                    )}
                   </figure>
                 )}
 
