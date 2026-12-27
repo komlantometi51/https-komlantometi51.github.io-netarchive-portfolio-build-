@@ -4,8 +4,10 @@ import { Marque } from "./Logo";
 import { cn } from "@/lib/utils";
 
 const LIENS = [
+  { href: "#profil", label: "Profil" },
+  { href: "#parcours", label: "Parcours" },
   { href: "#catalogue", label: "Catalogue" },
-  { href: "#methode", label: "Méthode" },
+  { href: "#depots", label: "Dépôts" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -47,7 +49,7 @@ export function Header({ demo }: { demo: boolean }) {
           )}
 
           <nav
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-6 lg:flex"
             aria-label="Principale"
           >
             {LIENS.map(lien => (
@@ -64,7 +66,7 @@ export function Header({ demo }: { demo: boolean }) {
           <button
             type="button"
             onClick={() => setOuvert(v => !v)}
-            className="text-muted transition-colors duration-150 hover:text-chalk md:hidden"
+            className="text-muted transition-colors duration-150 hover:text-chalk lg:hidden"
             aria-expanded={ouvert}
             aria-controls="menu-mobile"
             aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
@@ -81,7 +83,7 @@ export function Header({ demo }: { demo: boolean }) {
       {ouvert && (
         <nav
           id="menu-mobile"
-          className="border-t border-ink-600 bg-ink-900 md:hidden"
+          className="border-t border-ink-600 bg-ink-900 lg:hidden"
           aria-label="Principale, mobile"
         >
           <ul className="mx-auto max-w-[1180px] px-5 py-2 sm:px-8">

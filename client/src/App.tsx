@@ -1,11 +1,14 @@
 import { useMemo, useState } from "react";
 import { ArchiveRail, type Repere } from "@/components/ArchiveRail";
 import { Contact } from "@/components/Contact";
+import { Cursus } from "@/components/Cursus";
+import { Depots } from "@/components/Depots";
 import { FilterBar } from "@/components/FilterBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero, type Chiffre } from "@/components/Hero";
 import { Methode } from "@/components/Methode";
+import { Profil } from "@/components/Profil";
 import { ProjectDrawer } from "@/components/ProjectDrawer";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import {
@@ -14,21 +17,21 @@ import {
   type Categorie,
   type Projet,
 } from "@/data/projects";
+import { CONTACT } from "@/data/profil";
 import { useSectionActive } from "@/hooks/useSectionActive";
 import { normaliser } from "@/lib/utils";
 
-/* A RENSEIGNER — ton adresse n'est volontairement pas publiée ici.
-   Mets-la toi-même avant de diffuser le lien, ou laisse la valeur telle quelle
-   pour masquer le bouton « Courriel ». Une adresse en clair sur une page
-   publique est systématiquement récoltée par les robots a spam : un
-   formulaire de contact ou une adresse dédiée reste préférable. */
-const EMAIL = "";
-const GITHUB =
-  "https://github.com/komlantometi51/https-komlantometi51.github.io-netarchive-portfolio-build-";
+/* Coordonnees : voir client/src/data/profil.ts. Elles sont publiees a la
+   demande du titulaire du site. Une adresse en clair sur une page publique
+   finit par etre recoltee par les robots a spam : si le volume devient genant,
+   basculer sur une adresse dediee ou un formulaire de contact. */
 
 const REPERES: Repere[] = [
   { id: "haut", label: "Ouverture" },
+  { id: "profil", label: "Profil" },
+  { id: "parcours", label: "Parcours" },
   { id: "catalogue", label: "Catalogue" },
+  { id: "depots", label: "Dépôts" },
   { id: "methode", label: "Méthode" },
   { id: "contact", label: "Contact" },
 ];
@@ -116,13 +119,17 @@ export default function App() {
         <main>
           <Hero demo={CATALOGUE_EST_DEMO} chiffres={chiffres} />
 
+          <Profil />
+
+          <Cursus />
+
           <section id="catalogue" className="scroll-mt-20 pb-20 sm:pb-24">
             <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
               <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="label mb-4 flex items-center gap-2.5">
                     <span className="h-px w-7 bg-signal" />
-                    Index / 01
+                    Index / 03
                   </p>
                   <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
                     Catalogue des travaux
@@ -147,8 +154,16 @@ export default function App() {
             </div>
           </section>
 
+          <Depots />
+
           <Methode />
-          <Contact email={EMAIL} github={GITHUB} />
+
+          <Contact
+            email={CONTACT.email}
+            telephone={CONTACT.telephone}
+            telephoneLien={CONTACT.telephoneLien}
+            github={CONTACT.github}
+          />
         </main>
 
         <Footer />

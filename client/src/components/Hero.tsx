@@ -26,7 +26,7 @@ export function Hero({
               style={{ "--delai": "0ms" } as CSSProperties}
             >
               <span className="h-px w-7 bg-signal" />
-              Index / 00 — Archive ouverte
+              Index / 00 — Komlan Tometi · Archive ouverte
             </p>
 
             <h1
@@ -70,10 +70,10 @@ export function Hero({
                 />
               </a>
               <a
-                href="#methode"
+                href="#profil"
                 className="inline-flex items-center border border-ink-500 px-5 py-2.5 font-mono text-[0.76rem] tracking-[0.1em] text-muted uppercase transition-colors duration-180 hover:border-ink-400 hover:text-chalk"
               >
-                Lire la méthode
+                Voir le profil
               </a>
             </div>
 
@@ -88,7 +88,8 @@ export function Hero({
                 les fiches actuellement publiées sont des gabarits de
                 démonstration. Les sujets sont des travaux pratiques standards,
                 mais les résultats et les incidents décrits ne relatent pas un
-                travail réellement effectué.
+                travail réellement effectué. Le parcours, les mini-projets et
+                les dépôts présentés plus bas, eux, sont réels.
               </p>
             )}
           </div>

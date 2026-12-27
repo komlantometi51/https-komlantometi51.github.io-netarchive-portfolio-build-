@@ -38,7 +38,7 @@ export function Methode() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="label mb-5 flex items-center gap-2.5">
               <span className="h-px w-7 bg-signal" />
-              Index / 02
+              Index / 05
             </p>
             <h2 className="text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]">
               Méthode de travail
