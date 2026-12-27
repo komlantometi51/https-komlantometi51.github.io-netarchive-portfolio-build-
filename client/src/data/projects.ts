@@ -1,0 +1,526 @@
+/* =============================================================================
+   CATALOGUE NETARCHIVE
+   -----------------------------------------------------------------------------
+   IMPORTANT — CONTENU D'EXEMPLE
+   Les fiches ci-dessous sont des gabarits de démonstration : les sujets sont des
+   TP réseau standards, mais les dates, resultats, difficultés et solutions ne
+   decrivent PAS un travail réellement realise. Remplace chaque objet par tes
+   vrais TP avant de presenter le site a un recruteur, puis passe
+   CATALOGUE_EST_DEMO a false pour retirer le bandeau « demo » du site.
+
+   Pour ajouter un TP : duplique un objet, garde la même forme, fournis tes
+   propres `commands`, `steps`, `results` et ta propre `topology`.
+   ========================================================================== */
+
+export const CATALOGUE_EST_DEMO = true;
+
+export type Categorie =
+  "Commutation" | "Routage" | "Services" | "Sécurité" | "Supervision";
+
+export type Difficulte = "Initiation" | "Intermédiaire" | "Avancé";
+
+/** Un noeud de la topologie, place en pourcentage de la surface du schema. */
+export interface NoeudTopologie {
+  id: string;
+  label: string;
+  kind: "router" | "switch" | "host" | "server" | "firewall" | "cloud";
+  x: number; // 0-100
+  y: number; // 0-100
+}
+
+export interface LienTopologie {
+  from: string;
+  to: string;
+  /** Pointille pour une liaison logique (tunnel, trunk, VPN). */
+  dashed?: boolean;
+  label?: string;
+}
+
+export interface Topologie {
+  nodes: NoeudTopologie[];
+  links: LienTopologie[];
+}
+
+export interface Commande {
+  /** Equipement ou hôte sur lequel la commande est jouée. */
+  host: string;
+  cmd: string;
+  /** Ce que la commande demontre ou vérifié. */
+  note?: string;
+}
+
+export interface Projet {
+  id: string;
+  index: string;
+  title: string;
+  category: Categorie;
+  summary: string;
+  objective: string;
+  difficulty: Difficulte;
+  date: string;
+  tools: string[];
+  topology: Topologie;
+  steps: string[];
+  commands: Commande[];
+  results: string[];
+  challenges: string[];
+  solutions: string[];
+}
+
+export const CATEGORIES: Categorie[] = [
+  "Commutation",
+  "Routage",
+  "Services",
+  "Sécurité",
+  "Supervision",
+];
+
+export const PROJETS: Projet[] = [
+  {
+    id: "vlan-segmentation",
+    index: "01",
+    title: "Segmentation VLAN et routage inter-VLAN",
+    category: "Commutation",
+    summary:
+      "Découpage d'un réseau de campus en quatre domaines de diffusion, avec un trunk 802.1Q et un routage inter-VLAN sur un seul bras.",
+    objective:
+      "Isoler les flux administratifs, pédagogiques et invités sur un même commutateur physique, puis rétablir une communication contrôlée entre eux.",
+    difficulty: "Intermédiaire",
+    date: "2025-02",
+    tools: ["Cisco IOS", "Packet Tracer", "802.1Q", "VTP"],
+    topology: {
+      nodes: [
+        { id: "r1", label: "R1", kind: "router", x: 50, y: 14 },
+        { id: "sw1", label: "SW1", kind: "switch", x: 50, y: 46 },
+        { id: "h10", label: "VLAN 10", kind: "host", x: 14, y: 82 },
+        { id: "h20", label: "VLAN 20", kind: "host", x: 38, y: 82 },
+        { id: "h30", label: "VLAN 30", kind: "host", x: 62, y: 82 },
+        { id: "h99", label: "VLAN 99", kind: "host", x: 86, y: 82 },
+      ],
+      links: [
+        { from: "r1", to: "sw1", dashed: true, label: "trunk" },
+        { from: "sw1", to: "h10" },
+        { from: "sw1", to: "h20" },
+        { from: "sw1", to: "h30" },
+        { from: "sw1", to: "h99" },
+      ],
+    },
+    steps: [
+      "Relevé de l'existant et plan d'adressage par VLAN en /24.",
+      "Création des VLAN 10, 20, 30 et 99 et nommage cohérent avec le plan.",
+      "Affectation des ports d'accès et passage de la liaison montante en trunk 802.1Q.",
+      "Configuration des sous-interfaces sur R1 et activation du routage.",
+      "Vérification de l'isolation puis de la jointure contrôlée entre VLAN.",
+    ],
+    commands: [
+      {
+        host: "SW1",
+        cmd: "vlan 10\n name ADMINISTRATION\nvlan 20\n name PEDAGOGIE\nvlan 30\n name INVITES\nvlan 99\n name GESTION",
+        note: "Déclaration des quatre domaines de diffusion.",
+      },
+      {
+        host: "SW1",
+        cmd: "interface range fa0/1-8\n switchport mode access\n switchport access vlan 10",
+        note: "Affectation groupée des ports d'accès.",
+      },
+      {
+        host: "SW1",
+        cmd: "interface gi0/1\n switchport trunk encapsulation dot1q\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30,99",
+        note: "Liaison montante restreinte aux seuls VLAN utiles.",
+      },
+      {
+        host: "R1",
+        cmd: "interface gi0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0",
+        note: "Passerelle du VLAN 10 sur un routeur en un seul bras.",
+      },
+      {
+        host: "SW1",
+        cmd: "show interfaces trunk",
+        note: "Contrôle des VLAN réellement transportés sur le trunk.",
+      },
+    ],
+    results: [
+      "Quatre domaines de diffusion distincts, confirmés par l'absence d'ARP croisé entre VLAN.",
+      "Routage inter-VLAN fonctionnel avec une seule interface physique sur R1.",
+      "VLAN 99 réservé a la gestion, sans route vers les VLAN utilisateurs.",
+    ],
+    challenges: [
+      "Le trunk remontait en mode dynamique et négociait un encapsulage inattendu.",
+      "Les postes du VLAN 20 ne joignaient pas leur passerelle malgre une configuration correcte.",
+    ],
+    solutions: [
+      "Forçage explicite de l'encapsulation dot1q et du mode trunk, puis restriction de la liste des VLAN autorises.",
+      "Le port de la liaison montante etait reste en mode access : repassage en trunk et purge de la table ARP.",
+    ],
+  },
+  {
+    id: "ospf-multiaire",
+    index: "02",
+    title: "OSPF multi-aires et résumé de routes",
+    category: "Routage",
+    summary:
+      "Mise en place d'un backbone OSPF à trois aires, avec résumé sur les routeurs de bordure et contrôle des coûts de liaison.",
+    objective:
+      "Obtenir une convergence rapide et une table de routage lisible en résumant les préfixes au bon endroit plutot qu'en les propageant tous.",
+    difficulty: "Avancé",
+    date: "2025-03",
+    tools: ["Cisco IOS", "GNS3", "OSPFv2", "Wireshark"],
+    topology: {
+      nodes: [
+        { id: "abr1", label: "ABR1", kind: "router", x: 32, y: 20 },
+        { id: "abr2", label: "ABR2", kind: "router", x: 68, y: 20 },
+        { id: "core", label: "AREA 0", kind: "cloud", x: 50, y: 50 },
+        { id: "r10", label: "AREA 10", kind: "router", x: 16, y: 80 },
+        { id: "r20", label: "AREA 20", kind: "router", x: 84, y: 80 },
+      ],
+      links: [
+        { from: "abr1", to: "core" },
+        { from: "abr2", to: "core" },
+        { from: "abr1", to: "abr2", dashed: true, label: "backbone" },
+        { from: "abr1", to: "r10" },
+        { from: "abr2", to: "r20" },
+      ],
+    },
+    steps: [
+      "Découpage logique en aire 0 et deux aires périphériques.",
+      "Activation d'OSPF et déclaration des réseaux par aire.",
+      "Ajustement des coûts pour forcer un chemin primaire déterministe.",
+      "Résumé des préfixes sur les routeurs de bordure.",
+      "Capture Wireshark des paquets Hello et des LSA pour valider les adjacences.",
+    ],
+    commands: [
+      {
+        host: "ABR1",
+        cmd: "router ospf 10\n router-id 10.0.0.1\n network 10.0.0.0 0.0.0.3 area 0\n network 10.10.0.0 0.0.255.255 area 10",
+        note: "Un routeur de bordure participe a deux aires.",
+      },
+      {
+        host: "ABR1",
+        cmd: "router ospf 10\n area 10 range 10.10.0.0 255.255.0.0",
+        note: "Résumé de l'aire 10 : un seul prefixe annoncé vers le backbone.",
+      },
+      {
+        host: "ABR1",
+        cmd: "interface gi0/1\n ip ospf cost 50",
+        note: "Le coût rend le chemin de secours moins attractif.",
+      },
+      {
+        host: "ABR1",
+        cmd: "show ip ospf neighbor",
+        note: "Les adjacences doivent être en état FULL.",
+      },
+      {
+        host: "ABR1",
+        cmd: "show ip route ospf",
+        note: "Contrôle du résumé : IA au lieu d'une liste de préfixes.",
+      },
+    ],
+    results: [
+      "Adjacences stables en état FULL sur les trois aires.",
+      "Table de routage du backbone réduite a un prefixe résumé par aire.",
+      "Bascule sur le chemin de secours en moins de cinq secondes après coupure du lien primaire.",
+    ],
+    challenges: [
+      "Deux routeurs restaient bloqués en état EXSTART.",
+      "Le résumé n'apparaissait pas malgre une commande acceptée.",
+    ],
+    solutions: [
+      "MTU incohérente entre les deux interfaces : alignement du MTU de part et d'autre.",
+      "Le résumé n'est pris en compte que sur un routeur de bordure : la commande avait été posée sur un routeur interne.",
+    ],
+  },
+  {
+    id: "dhcp-dns",
+    index: "03",
+    title: "Socle DHCP et résolution DNS interne",
+    category: "Services",
+    summary:
+      "Déploiement d'un serveur DHCP avec réservations et d'une zone DNS interne, puis relais DHCP à travers un routeur.",
+    objective:
+      "Automatiser l'adressage de trois sous-réseaux et offrir une résolution de noms interne cohérente avec le plan d'adressage.",
+    difficulty: "Intermédiaire",
+    date: "2025-04",
+    tools: ["Debian 12", "isc-dhcp-server", "BIND9", "dig"],
+    topology: {
+      nodes: [
+        { id: "srv", label: "SRV-CORE", kind: "server", x: 50, y: 16 },
+        { id: "r1", label: "R1 relay", kind: "router", x: 50, y: 48 },
+        { id: "lan1", label: "LAN A", kind: "host", x: 20, y: 82 },
+        { id: "lan2", label: "LAN B", kind: "host", x: 50, y: 82 },
+        { id: "lan3", label: "LAN C", kind: "host", x: 80, y: 82 },
+      ],
+      links: [
+        { from: "srv", to: "r1" },
+        { from: "r1", to: "lan1", dashed: true, label: "relay" },
+        { from: "r1", to: "lan2", dashed: true, label: "relay" },
+        { from: "r1", to: "lan3", dashed: true, label: "relay" },
+      ],
+    },
+    steps: [
+      "Installation du service DHCP et definition de trois étendues.",
+      "Réservation d'adresses pour les imprimantes et les points d'accès.",
+      "Configuration du relais DHCP sur le routeur pour les sous-réseaux distants.",
+      "Création de la zone DNS directe et de la zone inverse.",
+      "Validation des baux et des enregistrements avec dig et les journaux.",
+    ],
+    commands: [
+      {
+        host: "SRV-CORE",
+        cmd: "subnet 192.168.10.0 netmask 255.255.255.0 {\n  range 192.168.10.50 192.168.10.200;\n  option routers 192.168.10.1;\n  option domain-name-servers 192.168.10.5;\n}",
+        note: "Etendue du LAN A avec passerelle et résolveur.",
+      },
+      {
+        host: "SRV-CORE",
+        cmd: "host imprimante-a {\n  hardware ethernet 00:1b:44:11:3a:b7;\n  fixed-address 192.168.10.20;\n}",
+        note: "Réservation par adresse matérielle.",
+      },
+      {
+        host: "R1",
+        cmd: "interface gi0/0.20\n ip helper-address 192.168.10.5",
+        note: "Le relais transporte la diffusion DHCP vers le serveur.",
+      },
+      {
+        host: "SRV-CORE",
+        cmd: "named-checkzone netarchive.lan /etc/bind/db.netarchive.lan",
+        note: "Contrôle syntaxique de la zone avant rechargement.",
+      },
+      {
+        host: "poste-a",
+        cmd: "dig @192.168.10.5 srv-core.netarchive.lan +short",
+        note: "Vérification de la résolution directe depuis un client.",
+      },
+    ],
+    results: [
+      "Attribution automatique sur les trois sous-réseaux, relais compris.",
+      "Reservations respectées après renouvellement complet des baux.",
+      "Résolution directe et inverse cohérente sur l'ensemble du domaine interne.",
+    ],
+    challenges: [
+      "Les clients du LAN B restaient en adressage automatique privé.",
+      "La zone inverse renvoyait un refus de service.",
+    ],
+    solutions: [
+      "L'adresse de relais avait été posée sur l'interface physique et non sur la sous-interface du VLAN.",
+      "Le fichier de zone inverse nommait un réseau errone : correction du bloc in-addr.arpa et rechargement.",
+    ],
+  },
+  {
+    id: "pare-feu-nat",
+    index: "04",
+    title: "Pare-feu avec état et traduction d'adresses",
+    category: "Sécurité",
+    summary:
+      "Politique de filtrage par défaut en rejet, suivi de connexions, traduction de sortie et redirection de port maîtrisée.",
+    objective:
+      "Exposer un seul service publié tout en gardant le reste du réseau interne injoignable depuis l'extérieur.",
+    difficulty: "Avancé",
+    date: "2025-05",
+    tools: ["nftables", "Debian 12", "conntrack", "nmap"],
+    topology: {
+      nodes: [
+        { id: "wan", label: "WAN", kind: "cloud", x: 50, y: 12 },
+        { id: "fw", label: "PARE-FEU", kind: "firewall", x: 50, y: 44 },
+        { id: "dmz", label: "DMZ web", kind: "server", x: 20, y: 80 },
+        { id: "lan", label: "LAN", kind: "host", x: 80, y: 80 },
+      ],
+      links: [
+        { from: "wan", to: "fw" },
+        { from: "fw", to: "dmz" },
+        { from: "fw", to: "lan" },
+      ],
+    },
+    steps: [
+      "Écriture d'une politique par défaut en rejet sur les trois chaînes.",
+      "Autorisation du trafic établi et des flux sortants légitimes.",
+      "Publication du service web de la DMZ par redirection de port.",
+      "Traduction de sortie pour le LAN.",
+      "Vérification offensive de la surface exposée avec nmap.",
+    ],
+    commands: [
+      {
+        host: "PARE-FEU",
+        cmd: "table inet filtre {\n  chain entrée {\n    type filter hook input priority 0; policy drop;\n    ct state established,related accept\n    iif lo accept\n  }\n}",
+        note: "Rejet par défaut, puis réouverture explicite et minimale.",
+      },
+      {
+        host: "PARE-FEU",
+        cmd: "chain transit {\n  type filter hook forward priority 0; policy drop;\n  ct state established,related accept\n  ip saddr 192.168.10.0/24 oif wan0 accept\n}",
+        note: "Le LAN sort, l'extérieur n'entre pas.",
+      },
+      {
+        host: "PARE-FEU",
+        cmd: "chain predna {\n  type nat hook prerouting priority -100;\n  iif wan0 tcp dport 443 dnat to 10.0.0.10:443\n}",
+        note: "Publication du seul service web de la DMZ.",
+      },
+      {
+        host: "PARE-FEU",
+        cmd: "chain postdna {\n  type nat hook postrouting priority 100;\n  oif wan0 masquerade\n}",
+        note: "Traduction de sortie pour les adresses privees.",
+      },
+      {
+        host: "audit",
+        cmd: "nmap -Pn -p- --open 203.0.113.10",
+        note: "Contrôle de la surface réellement exposée.",
+      },
+    ],
+    results: [
+      "Un seul port ouvert vu de l'extérieur sur la totalite de la plage analysee.",
+      "Le LAN accede a l'extérieur sans être joignable en entrée.",
+      "La DMZ ne peut pas initier de connexion vers le LAN.",
+    ],
+    challenges: [
+      "La redirection fonctionnait depuis l'extérieur mais pas depuis le LAN.",
+      "Les réponses du service publié partaient par la mauvaise interface.",
+    ],
+    solutions: [
+      "Ajout d'une règle de traduction en épingle pour les accès internes au nom public.",
+      "Routage asymétrique corrigé par une règle de retour explicite cote DMZ.",
+    ],
+  },
+  {
+    id: "vpn-ipsec",
+    index: "05",
+    title: "Tunnel IPsec site à site",
+    category: "Sécurité",
+    summary:
+      "Interconnexion chiffrée de deux sites distants, avec association de sécurité négociée et vérification du trafic transporte.",
+    objective:
+      "Relier deux réseaux privés a travers un lien public sans exposer les flux internes, et prouver le chiffrement par capture.",
+    difficulty: "Avancé",
+    date: "2025-06",
+    tools: ["strongSwan", "IKEv2", "Wireshark", "Debian 12"],
+    topology: {
+      nodes: [
+        { id: "a", label: "SITE A", kind: "router", x: 16, y: 50 },
+        { id: "net", label: "INTERNET", kind: "cloud", x: 50, y: 50 },
+        { id: "b", label: "SITE B", kind: "router", x: 84, y: 50 },
+        { id: "la", label: "LAN A", kind: "host", x: 16, y: 85 },
+        { id: "lb", label: "LAN B", kind: "host", x: 84, y: 85 },
+      ],
+      links: [
+        { from: "a", to: "net" },
+        { from: "net", to: "b" },
+        { from: "a", to: "b", dashed: true, label: "tunnel IPsec" },
+        { from: "a", to: "la" },
+        { from: "b", to: "lb" },
+      ],
+    },
+    steps: [
+      "Définition des réseaux a joindre et choix des algorithmes.",
+      "Configuration symétrique des deux extrémités en IKEv2.",
+      "Mise en place du secret partagé hors du fichier de configuration.",
+      "Montée du tunnel et contrôle de l'association de sécurité.",
+      "Capture du trafic sur le lien public pour vérifier le chiffrement.",
+    ],
+    commands: [
+      {
+        host: "SITE A",
+        cmd: "conn site-a-vers-b\n  keyexchange=ikev2\n  left=203.0.113.1\n  leftsubnet=192.168.10.0/24\n  right=198.51.100.1\n  rightsubnet=192.168.20.0/24\n  auto=start",
+        note: "Les sous-réseaux déclarés définissent le trafic intéressant.",
+      },
+      {
+        host: "SITE A",
+        cmd: "ike=aes256-sha256-modp2048!\nesp=aes256-sha256!",
+        note: "Le point d'exclamation interdit toute négociation a la baisse.",
+      },
+      {
+        host: "SITE A",
+        cmd: "ipsec statusall",
+        note: "État de l'association de sécurité et compteurs d'octets.",
+      },
+      {
+        host: "SITE A",
+        cmd: "ping -I 192.168.10.1 192.168.20.1",
+        note: "Trafic forcé depuis le réseau interne pour déclencher le tunnel.",
+      },
+      {
+        host: "audit",
+        cmd: "tshark -i eth0 -f 'esp' -c 20",
+        note: "Sur le lien public, seuls des paquets ESP sont visibles.",
+      },
+    ],
+    results: [
+      "Association de sécurité montée en IKEv2 et stable sur la durée du TP.",
+      "Les deux réseaux privés se joignent sans route publique vers eux.",
+      "La capture ne montre que de l'ESP : aucun en-tete interne lisible.",
+    ],
+    challenges: [
+      "Le tunnel montait puis tombait a intervalle régulier.",
+      "Le trafic ne passait que dans un seul sens.",
+    ],
+    solutions: [
+      "Durees de vie des associations désaccordées entre les deux sites : alignement des valeurs.",
+      "Une règle de traduction s'appliquait avant le tunnel et masquait le réseau source : exemption du trafic intéressant.",
+    ],
+  },
+  {
+    id: "supervision",
+    index: "06",
+    title: "Supervision et métrologie du parc",
+    category: "Supervision",
+    summary:
+      "Collecte SNMP, tableaux de bord de métrologie et alertes sur seuils, avec notification sur incident reel.",
+    objective:
+      "Detecter une dégradation avant l'utilisateur, et garder une trace mesurable de la disponibilité des équipements.",
+    difficulty: "Intermédiaire",
+    date: "2025-06",
+    tools: ["Zabbix", "SNMPv3", "Grafana", "Debian 12"],
+    topology: {
+      nodes: [
+        { id: "mon", label: "SUPERVISION", kind: "server", x: 50, y: 18 },
+        { id: "sw", label: "SW coeur", kind: "switch", x: 22, y: 60 },
+        { id: "rt", label: "R bordure", kind: "router", x: 50, y: 60 },
+        { id: "srv", label: "SRV app", kind: "server", x: 78, y: 60 },
+        { id: "ops", label: "Astreinte", kind: "host", x: 50, y: 88 },
+      ],
+      links: [
+        { from: "mon", to: "sw", dashed: true, label: "snmp" },
+        { from: "mon", to: "rt", dashed: true, label: "snmp" },
+        { from: "mon", to: "srv", dashed: true, label: "agent" },
+        { from: "mon", to: "ops", dashed: true, label: "alerte" },
+      ],
+    },
+    steps: [
+      "Activation de SNMPv3 avec authentification et chiffrement sur les équipements.",
+      "Déclaration des hôtes et application de modèles de surveillance.",
+      "Définition des seuils de déclenchement et des niveaux de gravité.",
+      "Construction des tableaux de bord de métrologie.",
+      "Simulation d'une saturation de lien pour valider la chaîne d'alerte.",
+    ],
+    commands: [
+      {
+        host: "SW coeur",
+        cmd: "snmp-server group SUPERV v3 priv\nsnmp-server user collecteur SUPERV v3 auth sha AUTH_SECRET priv aes 128 PRIV_SECRET",
+        note: "SNMPv3 authentifié et chiffré. Les secrets restent hors du depot.",
+      },
+      {
+        host: "SUPERVISION",
+        cmd: "snmpwalk -v3 -l authPriv -u collecteur -a SHA -x AES 10.0.0.2 ifDescr",
+        note: "Contrôle de la collecte avant intégration dans l'outil.",
+      },
+      {
+        host: "SUPERVISION",
+        cmd: "min(/SW-COEUR/net.if.in[ifHCInOctets.1],5m) > 800M",
+        note: "Seuil de saturation sur cinq minutes, pas sur un point isole.",
+      },
+      {
+        host: "SUPERVISION",
+        cmd: "zabbix_get -s 10.0.0.20 -k agent.ping",
+        note: "Vérification directe de l'agent depuis le collecteur.",
+      },
+    ],
+    results: [
+      "Collecte chiffrée sur l'ensemble des équipements du périmètre.",
+      "Alerte reçue en moins de deux minutes lors de la saturation simulée.",
+      "Historique de disponibilité exploitable sur la durée du TP.",
+    ],
+    challenges: [
+      "Les compteurs de trafic débordaient sur les liaisons rapides.",
+      "Les alertes se declenchaient en rafale sur une micro-coupure.",
+    ],
+    solutions: [
+      "Passage aux compteurs haute capacité au lieu des compteurs 32 bits.",
+      "Ajout d'une condition de durée et d'une hysteresis pour éviter les alertes répétées.",
+    ],
+  },
+];
