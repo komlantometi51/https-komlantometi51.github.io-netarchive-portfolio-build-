@@ -252,7 +252,7 @@ export interface Travail {
   pile: string[];
   points: string[];
   /** Schéma d'architecture affiché sous la fiche (image dans `public/`). */
-  schema?: { src: string; alt: string; caption: string };
+  schema?: { src: string; alt: string; caption: string; href?: string };
 }
 
 const TRAVAUX_SOURCE: Travail[] = [
@@ -324,6 +324,12 @@ const TRAVAUX_SOURCE: Travail[] = [
       "Devis de 62 482 USD hors taxes, puis coût rendu à Lomé estimé à 60 098 659 FCFA TTC, dont une partie repose sur des hypothèses.",
       "Fin de vente de la gamme ISR 4000 signalée au client, et Catalyst C8300 proposé comme variante à étudier.",
     ],
+    schema: {
+      src: "/success-bank-schema.png",
+      href: "/success-bank-offre.jpg",
+      alt: "Schéma de l'offre WAN : les agences de la banque reliées au routeur ISR4461 de Lomé par deux liaisons fibre de 1 Gbit/s, avec un secours par réseau mobile LTE.",
+      caption: "Deux liaisons fibre de 1 Gbit/s et un secours LTE vers le routeur ISR4461 de Lomé.",
+    },
   },
   {
     id: "jpo-cyberattaque",

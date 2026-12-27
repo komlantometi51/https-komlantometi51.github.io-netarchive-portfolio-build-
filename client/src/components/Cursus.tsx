@@ -115,7 +115,7 @@ export function Cursus() {
                 {travail.schema && (
                   <figure className="mt-5">
                     <a
-                      href={travail.schema.src}
+                      href={travail.schema.href ?? travail.schema.src}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block border border-ink-600 bg-white"
@@ -129,7 +129,10 @@ export function Cursus() {
                       />
                     </a>
                     <figcaption className="mt-2 font-mono text-[0.66rem] text-muted">
-                      {travail.schema.caption} Cliquer pour agrandir.
+                      {travail.schema.caption}{" "}
+                      {travail.schema.href
+                        ? "Cliquer pour ouvrir le dossier complet."
+                        : "Cliquer pour agrandir."}
                     </figcaption>
                   </figure>
                 )}
