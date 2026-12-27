@@ -54,10 +54,7 @@ export function Profil() {
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint"
                     aria-hidden="true"
                   />
-                  <span>
-                    {PROFIL.niveau}
-                    <span className="block text-chalk-dim">{PROFIL.ecole}</span>
-                  </span>
+                  <span className="text-chalk-dim">{PROFIL.ecole}</span>
                 </p>
               </div>
             </div>

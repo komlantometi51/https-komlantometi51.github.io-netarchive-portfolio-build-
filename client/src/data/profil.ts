@@ -13,9 +13,8 @@ export const PROFIL = {
   titre: "Réseaux · Systèmes · Sécurité · Développement",
   portrait: "/portrait.jpg",
   ecole: "IPNet Institute of Technology",
-  niveau: "2ᵉ année d'informatique",
   accroche:
-    "Étudiant en deuxième année d'informatique à IPNet Institute of Technology, orienté réseaux, administration système et sécurité.",
+    "Étudiant à IPNet Institute of Technology, orienté réseaux, administration système et sécurité.",
   bio: [
     "Je travaille sur deux terrains à la fois : la maquette et le code. D'un côté des topologies montées sous GNS3 et Packet Tracer, des protocoles de routage à faire converger, un hyperviseur qui porte les machines, des pare-feu qui filtrent, une console de supervision qui doit voir passer l'attaque. De l'autre des applications web livrées en TypeScript, React et Node, avec une base de données derrière.",
     "Ce qui relie les deux, c'est la même habitude : écrire ce qui a été fait, garder la commande jouée, nommer la panne rencontrée. Les pages qui suivent exposent le parcours, les travaux pratiques menés en cours et les dépôts publics qui en portent la trace.",
