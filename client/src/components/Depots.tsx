@@ -1,10 +1,11 @@
-import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import type { CSSProperties } from "react";
-import { CONTACT, DEPOTS, FAMILLES_DEPOT, type Depot } from "@/data/profil";
+import { DEPOTS, FAMILLES_DEPOT, type Depot } from "@/data/profil";
 import { TexteDecode } from "./TexteDecode";
 import { useReveal } from "@/hooks/useReveal";
 
-/* Releve des depots GitHub, groupes par famille. Un depot prive est affiche
+/* Releve des depots, groupes par famille. Aucun ne renvoie vers son code :
+   les depots sont presentes en vitrine, sans acces public. Un depot affiche
    sans lien : annoncer une adresse qui renverra une page introuvable serait
    pire que de ne rien annoncer. */
 
@@ -24,19 +25,6 @@ export function Depots() {
               className="block text-[1.9rem] leading-tight font-600 text-chalk sm:text-[2.4rem]"
             />
           </div>
-          <a
-            href={CONTACT.github}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2.5 self-start border border-ink-500 px-4 py-2.5 font-mono text-[0.72rem] tracking-[0.1em] text-muted uppercase transition-colors duration-180 hover:border-link/45 hover:text-chalk sm:self-auto"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            Voir le compte
-            <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform duration-180 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
         </div>
 
         <div className="grid gap-12">
@@ -102,18 +90,6 @@ function DepotCarte({ depot, rang }: { depot: Depot; rang: number }) {
       </ul>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-700 pt-3.5">
-        {depot.url && (
-          <a
-            href={depot.url}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.1em] text-link uppercase transition-opacity duration-180 hover:opacity-75"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            Code
-          </a>
-        )}
-
         {depot.demo && (
           <a
             href={depot.demo}
@@ -129,10 +105,10 @@ function DepotCarte({ depot, rang }: { depot: Depot; rang: number }) {
           </a>
         )}
 
-        {depot.prive && (
+        {depot.restreint && (
           <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.1em] text-faint uppercase">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Dépôt privé
+            Code non public
           </span>
         )}
       </div>

@@ -299,7 +299,8 @@ const TRAVAUX_SOURCE: Travail[] = [
     schema: {
       src: "/novasante-architecture.png",
       alt: "Architecture physique cible de la polyclinique NovaSanté : site de Lomé, site de Tsévié et tunnel IPsec entre les deux pare-feu.",
-      caption: "Architecture physique cible, siège de Lomé et annexe de Tsévié.",
+      caption:
+        "Architecture physique cible, siège de Lomé et annexe de Tsévié.",
     },
   },
   {
@@ -514,9 +515,9 @@ export interface Depot {
   resume: string;
   pile: string[];
   periode: string;
-  url?: string;
   demo?: string;
-  prive?: boolean;
+  /** Le code n'est pas rendu public : la fiche s'affiche sans lien vers lui. */
+  restreint?: boolean;
 }
 
 export const FAMILLES_DEPOT: FamilleDepot[] = [
@@ -541,7 +542,7 @@ export const DEPOTS: Depot[] = [
       "Plan d'adressage d'un réseau d'entreprise à quatre sites : découpage d'un bloc /24 en sous-réseaux de tailles variables, configuration des quatre routeurs Cisco et routage OSPF, puis vérification de bout en bout au ping.",
     pile: ["GNS3", "Cisco IOS", "VLSM", "OSPF"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/Adressage-IP-et-VLSM",
+    restreint: true,
   },
   {
     id: "vlan-trunk",
@@ -551,7 +552,7 @@ export const DEPOTS: Depot[] = [
       "Travaux pratiques Cisco sur la commutation : création des VLAN, affectation des ports d'accès et configuration du trunking 802.1Q entre équipements.",
     pile: ["Cisco IOS", "VLAN", "802.1Q"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/TP-Cisco-Configuration-des-VLANs-et-du-Trunking-802.1Q",
+    restreint: true,
   },
   {
     id: "ctf",
@@ -561,7 +562,7 @@ export const DEPOTS: Depot[] = [
       "Entraînement personnel aux épreuves de capture de drapeau : scripts et notes de résolution en Python.",
     pile: ["Python", "CTF"],
     periode: "2026",
-    prive: true,
+    restreint: true,
   },
   {
     id: "duc-platform",
@@ -578,7 +579,7 @@ export const DEPOTS: Depot[] = [
       "Vercel",
     ],
     periode: "2026",
-    url: "https://github.com/komlantometi51/duc-platform",
+    restreint: true,
     demo: "https://duc-platform.vercel.app",
   },
   {
@@ -589,7 +590,7 @@ export const DEPOTS: Depot[] = [
       "Boutique en ligne séparée en deux applications : une API Express adossée à PostgreSQL, avec authentification par jeton, envoi d'images et paiement en ligne, et un frontend Next.js.",
     pile: ["Express", "PostgreSQL", "Next.js", "JWT"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/alumshop-project",
+    restreint: true,
   },
   {
     id: "ecommerce-alu",
@@ -599,7 +600,7 @@ export const DEPOTS: Depot[] = [
       "Plateforme e-commerce organisée en backend, frontend et conteneurs, avec une chaîne d'intégration continue GitHub Actions : construction, tests et déploiement automatisés à chaque poussée.",
     pile: ["GitHub Actions", "Docker", "CI/CD"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/ecommerce-alu",
+    restreint: true,
   },
   {
     id: "smart-library",
@@ -609,7 +610,7 @@ export const DEPOTS: Depot[] = [
       "Application de gestion de bibliothèque construite sur une architecture MVC : séparation stricte du modèle, de la vue et du contrôleur, comme demandé par l'énoncé.",
     pile: ["MVC"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/-Smart-Library-Manager",
+    restreint: true,
   },
   {
     id: "ingenerie-civil",
@@ -619,7 +620,7 @@ export const DEPOTS: Depot[] = [
       "Application de génie civil bâtie en TypeScript sur Vite, avec stockage Firestore et règles de sécurité écrites et documentées à part.",
     pile: ["TypeScript", "Vite", "Firebase", "Firestore"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/ingenerie-civil",
+    restreint: true,
   },
   {
     id: "node-site",
@@ -628,8 +629,8 @@ export const DEPOTS: Depot[] = [
     resume: "Site applicatif en JavaScript côté Node, déployé en continu.",
     pile: ["Node.js", "JavaScript", "Vercel"],
     periode: "2026",
+    restreint: true,
     demo: "https://node-site-two.vercel.app",
-    prive: true,
   },
   {
     id: "picasso",
@@ -639,7 +640,7 @@ export const DEPOTS: Depot[] = [
       "Compte à rebours du Nouvel An 2026, écrit en HTML, CSS et JavaScript et publié sur GitHub Pages.",
     pile: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     periode: "2025 — 2026",
-    url: "https://github.com/komlantometi51/maurice-picasso-2026",
+    restreint: true,
     demo: "https://komlantometi51.github.io/maurice-picasso-2026/video.html",
   },
   {
@@ -650,6 +651,6 @@ export const DEPOTS: Depot[] = [
       "Le présent site : archive technique en React et TypeScript, construite avec Vite et Tailwind, servie sous une politique de sécurité de contenu stricte et sans dépendance externe à l'exécution.",
     pile: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     periode: "2026",
-    url: "https://github.com/komlantometi51/https-komlantometi51.github.io-netarchive-portfolio-build-",
+    restreint: true,
   },
 ];
