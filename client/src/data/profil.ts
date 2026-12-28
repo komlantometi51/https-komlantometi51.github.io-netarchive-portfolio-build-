@@ -185,6 +185,8 @@ export const CURSUS: EtapeCursus[] = [
     modules: [
       "Windows Server — déploiement en entreprise",
       "Stratégies de groupe (GPO)",
+      "Microsoft Azure Fundamentals (AZ-900) — en cours",
+      "Red Hat Enterprise Linux 9 (RHEL 9), administration système — en cours",
     ],
   },
   {
