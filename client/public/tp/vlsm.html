@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adressage IP et VLSM — Komlan Tometi</title>
+    <meta
+      name="description"
+      content="Plan d'adressage VLSM sur quatre sites : calcul, chemins OSPF et configuration des routeurs Cisco."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/tp/tp.css" />
+    <script src="/tp/vlsm.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/#depots">NET/ARCHIVE</a>
+      <h1>Quatre sites dans un seul /24</h1>
+      <p>
+        Le bloc 192.168.10.0/24 est découpé en sous-réseaux de tailles
+        différentes, puis quatre routeurs Cisco se joignent grâce à OSPF. TP
+        réalisé sous GNS3.
+      </p>
+    </header>
+    <main>
+      <h2>Suivre un ping d'un site à l'autre</h2>
+      <div class="duo">
+        <div class="carte">
+          <svg
+            id="topo"
+            viewBox="0 0 460 330"
+            role="img"
+            aria-label="Quatre routeurs reliés en carré : R1 à R2, R1 à R3, R2 à R4 et R3 à R4"
+          ></svg>
+        </div>
+        <div class="carte">
+          <div class="champs">
+            <label>Départ<select id="de"></select></label>
+            <label>Arrivée<select id="vers"></select></label>
+          </div>
+          <p>Couper une liaison :</p>
+          <div class="cases" id="coupures"></div>
+          <output id="trajet" aria-live="polite"></output>
+        </div>
+      </div>
+      <p class="note" style="margin-top: 18px">
+        Le chemin est calculé dans cette page, avec le même coût sur chaque
+        liaison. Ce n'est pas un relevé des routeurs.
+      </p>
+
+      <h2>Découper le bloc selon les besoins</h2>
+      <p>
+        Les valeurs de départ sont celles du TP. Change le nombre d'hôtes pour
+        recalculer le plan, du plus grand besoin au plus petit.
+      </p>
+      <div class="champs" id="besoins"></div>
+      <button type="button" id="remettre">Revenir aux valeurs du TP</button>
+      <div class="barre" id="barre" aria-hidden="true"></div>
+      <output id="bilan" aria-live="polite"></output>
+      <div class="defile"><table id="plan"></table></div>
+
+      <h2>Configuration des routeurs</h2>
+      <p>
+        Chaque réseau de site est porté par une interface de bouclage. OSPF
+        s'active avec la même commande sur les quatre routeurs.
+      </p>
+      <div class="configs" id="configs"></div>
+    </main>
+    <footer>
+      <a href="/#depots">← Retour au portfolio</a> · Komlan Tometi, IPNet
+      Institute of Technology
+    </footer>
+  </body>
+</html>

@@ -561,7 +561,7 @@ export const DEPOTS: Depot[] = [
       "Plan d'adressage d'un réseau d'entreprise à quatre sites : découpage d'un bloc /24 en sous-réseaux de tailles variables, configuration des quatre routeurs Cisco et routage OSPF, puis vérification de bout en bout au ping.",
     pile: ["GNS3", "Cisco IOS", "VLSM", "OSPF"],
     periode: "2026",
-    restreint: true,
+    demo: "/tp/vlsm",
   },
   {
     id: "vlan-trunk",
@@ -571,7 +571,7 @@ export const DEPOTS: Depot[] = [
       "Travaux pratiques Cisco sur la commutation : création des VLAN, affectation des ports d'accès et configuration du trunking 802.1Q entre équipements.",
     pile: ["Cisco IOS", "VLAN", "802.1Q"],
     periode: "2026",
-    restreint: true,
+    demo: "/tp/vlan",
   },
   {
     id: "ctf",
@@ -582,6 +582,7 @@ export const DEPOTS: Depot[] = [
     pile: ["Python", "CTF"],
     periode: "2026",
     restreint: true,
+    demo: "https://ctf-training-m67f.vercel.app",
   },
   {
     id: "duc-platform",

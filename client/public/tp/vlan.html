@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VLAN et trunking 802.1Q — Komlan Tometi</title>
+    <meta
+      name="description"
+      content="Démonstration interactive : affecter des ports à des VLAN, filtrer un trunk 802.1Q et lire la configuration Cisco IOS."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/tp/tp.css" />
+    <script src="/tp/vlan.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/#depots">NET/ARCHIVE</a>
+      <h1>Un câble, plusieurs réseaux séparés</h1>
+      <p>
+        Range les postes dans des VLAN, choisis ceux que le trunk 802.1Q
+        transporte, puis teste qui peut joindre qui. La configuration Cisco IOS
+        suit tes choix.
+      </p>
+      <p class="note">
+        Démonstration interactive du sujet du TP. La maquette, les noms et les
+        adresses sont des exemples, pas un relevé du montage d'origine.
+      </p>
+    </header>
+    <main>
+      <div class="carte large">
+        <svg
+          id="topo"
+          viewBox="0 0 760 300"
+          role="img"
+          aria-label="Deux commutateurs reliés par un trunk, avec trois postes chacun"
+        ></svg>
+      </div>
+      <div class="duo" style="margin-top: 24px">
+        <div class="carte">
+          <p>VLAN de chaque poste :</p>
+          <div class="champs" id="postes"></div>
+          <p>VLAN autorisés sur le trunk :</p>
+          <div class="cases" id="trunk"></div>
+        </div>
+        <div class="carte">
+          <div class="champs">
+            <label>Départ<select id="de"></select></label>
+            <label>Arrivée<select id="vers"></select></label>
+          </div>
+          <output id="resultat" aria-live="polite"></output>
+        </div>
+      </div>
+
+      <h2>Configuration correspondante</h2>
+      <div class="configs" id="configs"></div>
+
+      <h2>Vérifier sur un vrai commutateur</h2>
+      <pre>
+show vlan brief
+show interfaces trunk
+show interfaces fastEthernet 0/1 switchport</pre>
+    </main>
+    <footer>
+      <a href="/#depots">← Retour au portfolio</a> · Komlan Tometi, IPNet
+      Institute of Technology
+    </footer>
+  </body>
+</html>

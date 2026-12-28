@@ -1,0 +1,289 @@
+/* Pages en ligne des TP : memes couleurs et polices que NetArchive. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-sans-400-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-sans-600-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/space-grotesk-600-latin.woff2) format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0e;
+  --carte: #101314;
+  --trait: #272d31;
+  --texte: #e9edef;
+  --doux: #a3adb2;
+  --signal: #b8f05a;
+  --lien: #52c9df;
+  --alerte: #f07a5a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--texte);
+  font:
+    16px/1.6 "IBM Plex Sans",
+    system-ui,
+    sans-serif;
+}
+header,
+main,
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px max(20px, 3vw);
+}
+h1,
+h2 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 24px 0 12px;
+}
+h2 {
+  font-size: 1.5rem;
+  margin: 48px 0 12px;
+}
+p {
+  max-width: 66ch;
+  margin: 0 0 14px;
+  color: var(--doux);
+}
+a {
+  color: var(--lien);
+}
+code,
+pre,
+table,
+select,
+input,
+button,
+.mono,
+svg text {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+.note {
+  border-left: 2px solid #f0b35a;
+  padding-left: 14px;
+  font-size: 0.92rem;
+}
+.duo {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 820px) {
+  .duo {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  padding: 18px;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+svg text {
+  fill: var(--texte);
+  font-size: 13px;
+  text-anchor: middle;
+}
+svg .petit {
+  fill: var(--doux);
+  font-size: 12px;
+}
+.lien {
+  stroke: #56616a;
+  stroke-width: 3;
+}
+.lien.actif {
+  stroke: var(--signal);
+  stroke-width: 5;
+}
+.lien.coupe {
+  stroke: var(--alerte);
+  stroke-dasharray: 5 7;
+}
+.zone {
+  stroke: transparent;
+  stroke-width: 34;
+  cursor: pointer;
+}
+.noeud {
+  fill: #15191b;
+  stroke: var(--lien);
+  stroke-width: 1.5;
+}
+.noeud.actif {
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--doux);
+}
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+select,
+input[type="number"],
+button {
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--texte);
+  background: #15191b;
+  border: 1px solid #3a4247;
+  padding: 6px 10px;
+  width: 100%;
+}
+button {
+  cursor: pointer;
+  width: auto;
+}
+button.fort {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #0b0d0e;
+  font-weight: 500;
+}
+button[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+output {
+  display: block;
+  margin-top: 14px;
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+output b.ok {
+  color: var(--signal);
+}
+output b.non {
+  color: var(--alerte);
+}
+.barre {
+  display: flex;
+  height: 58px;
+  margin: 18px 0 6px;
+  border: 1px solid var(--trait);
+}
+.barre span {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font:
+    500 13px "IBM Plex Mono",
+    monospace;
+  color: #0b0d0e;
+  border-right: 1px solid var(--bg);
+}
+.defile {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--trait);
+  white-space: nowrap;
+}
+th {
+  color: var(--doux);
+  font-weight: 400;
+}
+pre {
+  margin: 0;
+  padding: 16px;
+  background: #08090a;
+  border: 1px solid var(--trait);
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.configs {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+.tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+footer {
+  border-top: 1px solid var(--trait);
+  margin-top: 48px;
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .large {
+    overflow-x: auto;
+  }
+  .large svg {
+    width: 620px;
+    max-width: none;
+  }
+  .barre span {
+    font-size: 0;
+  }
+}
